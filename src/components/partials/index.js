@@ -2,7 +2,6 @@ export { default as FeatureInfo } from './FeatureInfo/FeatureInfo';
 export { default as FeatureContextMenu } from './FeatureContextMenu/FeatureContextMenu';
 export { default as Footer } from './Footer/Footer';
 export { default as Information } from './Information/Information';
-export { default as SldLegend } from './Legend/Sld/Legends';
 export { default as FileSelector } from './FileSelector/FileSelector';
 export { default as GenericLegend } from './Legend/Generic/Legend';
 export { default as MainNavigationContainer } from './MainNavigationContainer/MainNavigationContainer';

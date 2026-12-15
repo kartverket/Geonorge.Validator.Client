@@ -41,7 +41,7 @@ export async function createGenericLegend(featuresLayer) {
    return ordered;
 }
 
-export function createLegendTempMap(legendSize) {
+function createLegendTempMap(legendSize) {
    const map = new Map({
       layers: [
          new VectorLayer({

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FeatureContextMenu, FeatureInfo, GenericLegend, SldLegend, MapInfo, MapNorthArrow, ScaleBar, ValidationErrors } from 'components/partials';
+import { FeatureContextMenu, FeatureInfo, GenericLegend, MapInfo, MapNorthArrow, ScaleBar, ValidationErrors } from 'components/partials';
 import { ZoomToExtent } from 'ol/control';
 import { click } from 'ol/events/condition';
 import { Select } from 'ol/interaction';
@@ -20,8 +20,6 @@ function MapView({ mapDocument, mapId }) {
    const [features, setFeatures] = useState([]);
    const [selectedFeatures, setSelectedFeatures] = useState([]);
    const [genericLegend, setGenericLegend] = useState([]);
-   const [sldLegend, setSldLegend] = useState([]);
-   const [filteredLegend, setFilteredLegend] = useState([]);
    const [symbols, setSymbols] = useState([]);
    const [mapRendered, setMapRendered] = useState(false);
    const [sidebarVisible, setSidebarVisible] = useState(true);
@@ -198,11 +196,7 @@ function MapView({ mapDocument, mapId }) {
       <div className={`content ${!sidebarVisible ? 'sidebar-hidden' : ''}`}>
          <div className="left-content">
             <MapInfo mapDocument={mapDocument} map={map} />
-            {
-               sldLegend.length ?
-                  <SldLegend legend={filteredLegend} /> :
-                  <GenericLegend legend={genericLegend} onListSorted={handleLegendSorted} />
-            }
+            <GenericLegend legend={genericLegend} onListSorted={handleLegendSorted} />
          </div>
 
          <div className="right-content">
