@@ -3,7 +3,7 @@ import proj4 from 'proj4';
 import { register } from 'ol/proj/proj4';
 import { get as getProjection } from 'ol/proj';
 
-const MAP_SETTINGS_API_URL = process.env.REACT_APP_MAP_SETTINGS_API_URL;
+const MAP_SETTINGS_API_URL = import.meta.env.REACT_APP_MAP_SETTINGS_API_URL;
 
 export let mapConfig = {};
 

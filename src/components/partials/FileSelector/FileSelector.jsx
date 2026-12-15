@@ -1,5 +1,5 @@
 import React, { Fragment, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import Files from 'react-files'
+import ReactFiles from 'react-files';
 import { Button, Spinner } from 'react-bootstrap';
 import UploadFileList from '../UploadFileList/UploadFileList';
 import { filesize } from 'filesize';
@@ -13,8 +13,11 @@ import { getSchemaUriFromFiles } from 'utils/file-helper';
 import ReactSelect from 'react-select';
 import './FileSelector.scss';
 
-const MAX_FILE_SIZE_TOTAL = process.env.REACT_APP_MAX_FILE_SIZE_TOTAL;
-const RULESETS_API_URL = process.env.REACT_APP_RULESETS_API_URL;
+// react-files 2.x er en UMD-bundle; Vite eksponerer komponenten under .default
+const Files = ReactFiles.default ?? ReactFiles;
+
+const MAX_FILE_SIZE_TOTAL = import.meta.env.REACT_APP_MAX_FILE_SIZE_TOTAL;
+const RULESETS_API_URL = import.meta.env.REACT_APP_RULESETS_API_URL;
 const RULESETS_API_TASK_ID = 'rule-selector';
 
 function FileSelector() {

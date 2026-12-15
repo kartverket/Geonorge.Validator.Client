@@ -7,7 +7,7 @@ import { createRandomId } from './helpers';
 import { createLegendTempMap } from './legend';
 import { get, set } from 'idb-keyval';
 
-const BUILD_NUMBER = process.env.REACT_APP_BUILD_NUMBER;
+const BUILD_NUMBER = import.meta.env.REACT_APP_BUILD_NUMBER;
 const IDB_KEY = 'geonorge-gml-kart';
 const SYMBOLIZER = { POLYGON: 'POLYGON', LINE: 'LINE', POINT: 'POINT', TEXT: 'TEXT' };
 const LEGEND_SIZE = 64;

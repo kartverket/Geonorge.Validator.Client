@@ -7,7 +7,7 @@ import { MapViewContext } from 'context';
 import { ErrorModal, InvalidFileModal } from 'components/modals';
 import './App.scss';
 
-const OPEN_API_URL = process.env.REACT_APP_OPEN_API_URL;
+const OPEN_API_URL = import.meta.env.REACT_APP_OPEN_API_URL;
 
 function App() {
    const [mapViews, setMapViews] = useState([]);

@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import './Rulesets.scss';
 import { Tab, Tabs } from 'react-bootstrap';
 
-const RULESETS_API_URL = process.env.REACT_APP_RULESETS_API_URL;
+const RULESETS_API_URL = import.meta.env.REACT_APP_RULESETS_API_URL;
 const API_TASK_ID = 'rulesets';
 
 function Rulesets() {

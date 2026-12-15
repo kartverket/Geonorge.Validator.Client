@@ -4,8 +4,8 @@ import { GeonorgeFooter } from "@kartverket/geonorge-web-components/GeonorgeFoot
 function Footer() {
     return (
         <geonorge-footer
-            environment={process.env.REACT_APP_ENVIRONMENT}
-            version={process.env.REACT_APP_BUILD_NUMBER}
+            environment={import.meta.env.REACT_APP_ENVIRONMENT}
+            version={import.meta.env.REACT_APP_BUILD_NUMBER}
         />
     );
 }

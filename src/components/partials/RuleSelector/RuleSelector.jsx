@@ -2,8 +2,11 @@ import { Fragment, useContext, useEffect, useState } from 'react';
 import { Button } from 'react-bootstrap';
 import { useWizard } from 'react-use-wizard';
 import { ValidationContext } from 'context';
-import CheckboxTree from 'react-checkbox-tree';
+import ReactCheckboxTree from 'react-checkbox-tree';
 import './RuleSelector.scss';
+
+// react-checkbox-tree 1.x er en UMD-bundle; Vite eksponerer komponenten under .default
+const CheckboxTree = ReactCheckboxTree.default ?? ReactCheckboxTree;
 
 function RuleSelector() {
    const [checked, setChecked] = useState([]);
