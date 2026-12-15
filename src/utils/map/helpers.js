@@ -7,9 +7,9 @@ import Url from 'url-parse';
 import flip from '@turf/flip';
 import GeoJSON from 'ol/format/GeoJSON';
 
-const PROXY_HOSTS = import.meta.env.REACT_APP_PROXY_HOSTS.split(',');
-const PROXY_URL = import.meta.env.REACT_APP_PROXY_URL;
-const MAX_ZOOM = import.meta.env.REACT_APP_MAX_ZOOM;
+const PROXY_HOSTS = import.meta.env.VITE_PUBLIC_PROXY_HOSTS.split(',');
+const PROXY_URL = import.meta.env.VITE_PUBLIC_PROXY_URL;
+const MAX_ZOOM = import.meta.env.VITE_PUBLIC_MAX_ZOOM;
 
 export function getLayer(map, id) {
    return map.getLayers().getArray()

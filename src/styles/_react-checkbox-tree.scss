@@ -15,7 +15,7 @@
       }
    }
 
-   .rct-title {
+   .rct-label {
       white-space: pre;
    }
 
@@ -52,6 +52,7 @@
    }
 
    label {
+      position: relative;
       display: inline-flex;
       cursor: pointer;
       font-size: 13px;
@@ -70,8 +71,18 @@
          background-color: #cccccc !important;
       }
 
+      // Visuelt skjult, men tilgjengelig for tastatur og skjermlesere
       input {
-         display: none;
+         position: absolute;
+         opacity: 0;
+         width: 0;
+         height: 0;
+         margin: 0;
+
+         &:focus-visible ~ .rct-checkbox .rct-icon {
+            outline: 2px solid #7492b8;
+            outline-offset: 2px;
+         }
 
          &:checked ~ .rct-checkbox .rct-icon {
             background-color: #7492b8;

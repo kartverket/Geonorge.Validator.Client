@@ -6,8 +6,8 @@ import ValidationContext from 'context/ValidationContext';
 import { useApi } from 'hooks';
 import './Validator.scss';
 
-const SIGNAL_R_HUB_URL = import.meta.env.REACT_APP_SIGNAL_R_HUB_URL;
-const GML_APPLICATION_SCHEMA_API_URL = import.meta.env.REACT_APP_GML_APPLICATION_SCHEMA_API_URL;
+const SIGNAL_R_HUB_URL = import.meta.env.VITE_PUBLIC_SIGNAL_R_HUB_URL;
+const GML_APPLICATION_SCHEMA_API_URL = import.meta.env.VITE_PUBLIC_GML_APPLICATION_SCHEMA_API_URL;
 const SCHEMA_API_TASK_ID = 'gml-application-schema';
 
 function Validator() {

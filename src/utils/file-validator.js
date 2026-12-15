@@ -1,8 +1,8 @@
 import { mapConfig } from 'config/map-config';
 import { filesize } from 'filesize';
 
-const MAX_FILE_SIZE_MAP = import.meta.env.REACT_APP_MAX_FILE_SIZE_MAP;
-const XSD_RULE_ID = import.meta.env.REACT_APP_XSD_RULE_ID;
+const MAX_FILE_SIZE_MAP = import.meta.env.VITE_PUBLIC_MAX_FILE_SIZE_MAP;
+const XSD_RULE_ID = import.meta.env.VITE_PUBLIC_XSD_RULE_ID;
 const GML_REGEX = /<\?xml.*?<\w+:FeatureCollection.*?xmlns:\w+="http:\/\/www\.opengis\.net\/gml\/3\.2"/s;
 const EPSG_REGEX = /srsName="(http:\/\/www\.opengis\.net\/def\/crs\/EPSG\/0\/|urn:ogc:def:crs:EPSG::|EPSG:)(?<epsg>\d+)"/;
 

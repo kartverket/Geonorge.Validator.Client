@@ -8,7 +8,7 @@ import { ValidationResponse } from 'components/partials';
 import { useWizard } from 'react-use-wizard';
 import './Validation.scss';
 
-const VALIDATE_API_URL = import.meta.env.REACT_APP_VALIDATE_API_URL;
+const VALIDATE_API_URL = import.meta.env.VITE_PUBLIC_VALIDATE_API_URL;
 const API_TASK_ID = 'validation';
 
 function Validate() {

@@ -1,4 +1,4 @@
-import React, { Fragment, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { Fragment, useCallback, useContext, useEffect, useState } from 'react';
 import ReactFiles from 'react-files';
 import { Button, Spinner } from 'react-bootstrap';
 import UploadFileList from '../UploadFileList/UploadFileList';
@@ -13,11 +13,11 @@ import { getSchemaUriFromFiles } from 'utils/file-helper';
 import ReactSelect from 'react-select';
 import './FileSelector.scss';
 
-// react-files 2.x er en UMD-bundle; Vite eksponerer komponenten under .default
+// react-files er en UMD-bundle; Vite eksponerer komponenten under .default
 const Files = ReactFiles.default ?? ReactFiles;
 
-const MAX_FILE_SIZE_TOTAL = import.meta.env.REACT_APP_MAX_FILE_SIZE_TOTAL;
-const RULESETS_API_URL = import.meta.env.REACT_APP_RULESETS_API_URL;
+const MAX_FILE_SIZE_TOTAL = import.meta.env.VITE_PUBLIC_MAX_FILE_SIZE_TOTAL;
+const RULESETS_API_URL = import.meta.env.VITE_PUBLIC_RULESETS_API_URL;
 const RULESETS_API_TASK_ID = 'rule-selector';
 
 function FileSelector() {
@@ -27,8 +27,6 @@ function FileSelector() {
    const [selectedSchemaRegistryEntry, setSelectedSchemaRegistryEntry] = useState(null);
    const [selectedSchemaVersion, setSelectedSchemaVersion] = useState(null);
    const apiTasks = useSelector(state => state.progress.tasks);
-   const filesUploadElement = useRef(null);
-   const schemaUploadElement = useRef(null);
    const { handleStep, nextStep } = useWizard();
    const { post } = useApi();
 
@@ -134,15 +132,27 @@ function FileSelector() {
       }
    });
 
+   // react-files 3 holder ikke på valgte filer selv, og onChange gir bare de nye filene
    function handleFilesAdded(added) {
-      const unique = getUniqueFiles(added);
-      filesUploadElement.current.setState({ files: [...unique] });
-      setFiles(unique);
+      setFiles(getUniqueFiles([...files, ...added]));
+   }
+
+   function handleFileRemoved(file) {
+      setFiles(files.filter(f => f !== file));
    }
 
    function handleSchemaAdded(added) {
+      if (!added.length) {
+         return;
+      }
+
       clearSchemaRegistrySelect();
       setSchemas(added);
+   }
+
+   function handleSchemaRemoved(file) {
+      clearSchemaRegistrySelect();
+      setSchemas(schemas.filter(f => f !== file));
    }
 
    function getUniqueFiles(files) {
@@ -197,7 +207,6 @@ function FileSelector() {
                <div className="uploads">
                   <div role="region" aria-label="Legg til datasett">
                      <Files
-                        ref={filesUploadElement}
                         className='files-dropzone'
                         onChange={handleFilesAdded}
                         accepts={['.xml', '.gml', '.json', '.geojson']}
@@ -215,7 +224,7 @@ function FileSelector() {
                         </Tooltip>
                      </Files>
 
-                     <UploadFileList files={files} uploadElement={filesUploadElement} />
+                     <UploadFileList files={files} onRemove={handleFileRemoved} />
 
                      <div className="validator-info" role="region" aria-label="Total filstørrelse">
                         {renderTotalFileSize()}
@@ -225,10 +234,10 @@ function FileSelector() {
                      <div className="application-schema__upload">
                         <div>
                            <Files
-                              ref={schemaUploadElement}
                               className='files-dropzone'
                               onChange={handleSchemaAdded}
                               accepts={['.xsd', '.json']}
+                              multiple={false}
                               maxFiles={1}
                               clickable
                            >
@@ -236,7 +245,7 @@ function FileSelector() {
                            </Files>
                         </div>
 
-                        <UploadFileList files={schemas} uploadElement={schemaUploadElement} />
+                        <UploadFileList files={schemas} onRemove={handleSchemaRemoved} />
                      </div>
 
                      <div className="application-schema__label">

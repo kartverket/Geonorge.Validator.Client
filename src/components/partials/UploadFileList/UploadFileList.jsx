@@ -1,13 +1,9 @@
 import { filesize } from 'filesize';
 import './UploadFileList.scss';
 
-function UploadFileList({ files, uploadElement }) {
+function UploadFileList({ files, onRemove }) {
    if (!files.length) {
       return null;
-   }
-
-   function removeFile(file) {
-      uploadElement.current.removeFile(file);
    }
 
    function getExtension(file) {
@@ -32,7 +28,7 @@ function UploadFileList({ files, uploadElement }) {
                      </div>
 
                      <div className="remove">
-                        <button onClick={() => removeFile(file)} title="Slett"></button>
+                        <button onClick={() => onRemove(file)} title="Slett"></button>
                      </div>
                   </div>
                );

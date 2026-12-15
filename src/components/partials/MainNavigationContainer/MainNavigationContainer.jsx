@@ -8,7 +8,7 @@ function MainNavigationContainer() {
     useEffect(() => {
         MainNavigation.setup("main-navigation", {});
     }, []);
-    return <main-navigation environment={import.meta.env.REACT_APP_ENVIRONMENT}></main-navigation>;
+    return <main-navigation environment={import.meta.env.VITE_PUBLIC_ENVIRONMENT}></main-navigation>;
 }
 
 export default MainNavigationContainer;

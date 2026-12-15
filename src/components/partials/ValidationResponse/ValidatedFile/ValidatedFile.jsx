@@ -11,7 +11,7 @@ import { toggleMapLoading } from 'store/slices/progressSlice';
 import './ValidatedFile.scss';
 import { createMapDocument } from 'utils/map/geojson';
 
-const MAP_DOCUMENT_API_URL = import.meta.env.REACT_APP_MAP_DOCUMENT_API_URL;
+const MAP_DOCUMENT_API_URL = import.meta.env.VITE_PUBLIC_MAP_DOCUMENT_API_URL;
 
 function ValidatedFile({ file, rules }) {
    const [mapViews, setMapViews] = useContext(MapViewContext);
