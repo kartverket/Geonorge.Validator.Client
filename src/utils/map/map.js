@@ -10,7 +10,6 @@ import WMTS, { optionsFromCapabilities } from 'ol/source/WMTS';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import VectorSource from 'ol/source/Vector';
 import { addValidationResultToFeatures } from './features';
-import { addSldStyling } from './styling';
 import { mapConfig } from 'config/map-config';
 import axios from 'axios';
 
@@ -26,10 +25,6 @@ async function createFeaturesLayer(mapDocument) {
    featuresLayer.set('id', 'features');
 
    addValidationResultToFeatures(mapDocument, features);
-   
-   if (mapDocument.styling) {
-      await addSldStyling(features, mapDocument.styling, () => { featuresLayer.changed() });
-   }
 
    return featuresLayer;
 }

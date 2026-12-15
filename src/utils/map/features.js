@@ -3,18 +3,9 @@ import { Stroke, Style, Fill, Circle } from 'ol/style';
 import { GeometryType } from './constants';
 import { createGeometry, getAreaFormatted, getFeaturesByName, getLayer, getLengthFormatted, groupBy } from './helpers';
 import WKT from 'ol/format/WKT';
-import { filterSelector } from 'utils/sld-reader/Filter';
 
 const HIGHLIGHT_COLOR = 'rgb(0 109 173 / 50%)';
 const ERROR_COLOR = 'rgb(255 0 0 / 50%)';
-
-const TEXT_STYLE_FEATURES = [
-   'RpPåskrift'
-];
-
-const NO_STYLE_FEATURES = [
-   'RpJuridiskPunkt'
-];
 
 export function toggleFeatures(legend, map) {
    const vectorLayer = getLayer(map, 'features');
@@ -118,31 +109,6 @@ export function addGenericLegendToFeatures(features, legend) {
    }
 }
 
-export function addSldLegendToFeatures(features, legends) {
-   const groupedFeatures = groupBy(features, feature => feature.get('_name'));
-   const featureNames = Object.keys(groupedFeatures);
-
-   for (let i = 0; i < featureNames.length; i++) {
-      const featureName = featureNames[i];
-      const symbols = legends.find(legend => legend.name === featureName)?.symbols || [];
-
-      if (!symbols.length) {
-         continue;
-      }
-
-      const feats = groupedFeatures[featureName];
-
-      for (let j = 0; j < feats.length; j++) {
-         const feature = feats[j];
-         const symbol = symbols.find(sym => !sym.rule.filter || filterSelector(sym.rule.filter, feature));
-
-         if (symbol) {
-            feature.set('_symbolId', symbol.id);
-         }
-      }
-   }
-}
-
 export function addValidationResultToFeatures(mapDocument, features) {
    const rules = mapDocument?.validationResult.rules || [];
 
@@ -177,10 +143,6 @@ export function addValidationResultToFeatures(mapDocument, features) {
 }
 
 function getHighlightStyle(feature) {
-   if (hasNoStyle(feature)) {
-      return [];
-   }
-
    const color = feature.get('_errorMessages')?.length ? ERROR_COLOR : HIGHLIGHT_COLOR;
 
    const stroke = new Stroke({
@@ -193,12 +155,7 @@ function getHighlightStyle(feature) {
    let highlightStyle;
 
    return (feature, resolution) => {
-      if (hasTextStyle(feature)) {
-         const styles = origStyleFunction(feature, resolution);
-
-         highlightStyle = styles[0].clone();
-         highlightStyle.getText().setStroke(stroke);
-      } else if (feature.getGeometry().getType() === GeometryType.Point) {
+      if (feature.getGeometry().getType() === GeometryType.Point) {
          const image = feature.getStyle()[0]?.getImage();
 
          if (image) {
@@ -276,16 +233,4 @@ function addZoomToStyle(geometries, styles) {
             break;
       }
    }
-}
-
-function hasNoStyle(feature) {
-   const name = feature.get('_name');
-
-   return NO_STYLE_FEATURES.includes(name);
-}
-
-function hasTextStyle(feature) {
-   const name = feature.get('_name');
-
-   return TEXT_STYLE_FEATURES.includes(name);
 }

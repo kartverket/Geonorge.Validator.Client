@@ -7,10 +7,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { toggleMapLoading } from 'store/slices/progressSlice';
 import { toggleFeatureInfo } from 'store/slices/mapSlice';
 import { setActiveTab } from 'store/slices/tabSlice';
-import { addGenericLegendToFeatures, addGeometryInfo, addSldLegendToFeatures, highlightSelectedFeatures, toggleFeatures } from 'utils/map/features';
+import { addGenericLegendToFeatures, addGeometryInfo, highlightSelectedFeatures, toggleFeatures } from 'utils/map/features';
 import { debounce, getLayer } from 'utils/map/helpers';
 import { createGenericLegend } from 'utils/map/legend';
-import { createSldLegend, filterLegend } from 'utils/map/sld-legend';
 import { createMap } from 'utils/map/map';
 import { addGenericStyling, updateFeatureZIndex } from 'utils/map/styling';
 import './MapView.scss';
@@ -111,22 +110,15 @@ function MapView({ mapDocument, mapId }) {
             const olMap = await createMap(mapDocument);
             const vectorLayer = getLayer(olMap, 'features');
             const features = vectorLayer.getSource().getFeatures()
+            const legend = await createGenericLegend(vectorLayer);
 
-            if (mapDocument.styling) {
-               const legend = await createSldLegend(mapDocument.styling);
-               setSldLegend(legend);
-               setSymbols(legend.flatMap(leg => leg.symbols));
-            } else {
-               const legend = await createGenericLegend(vectorLayer);
-               addGenericStyling(features, legend);
-               setGenericLegend(legend);
-               setSymbols(legend);
-            }
-
+            addGenericStyling(features, legend);
+            setGenericLegend(legend);
+            setSymbols(legend);
             setMap(olMap);
-            setFeatures(features);            
+            setFeatures(features);
          }
-         
+
          if (mapDocument && mapCreated.current === false) {
             create();
          }
@@ -167,16 +159,11 @@ function MapView({ mapDocument, mapId }) {
 
    useEffect(
       () => {
-         if (features.length) {
-            if (sldLegend.length) {
-               addSldLegendToFeatures(features, sldLegend);
-               setFilteredLegend(filterLegend(sldLegend, features));
-            } else if (genericLegend.length) {
-               addGenericLegendToFeatures(features, genericLegend);
-            }
+         if (features.length && genericLegend.length) {
+            addGenericLegendToFeatures(features, genericLegend);
          }
       },
-      [features, sldLegend, genericLegend]
+      [features, genericLegend]
    );
 
    useEffect(
