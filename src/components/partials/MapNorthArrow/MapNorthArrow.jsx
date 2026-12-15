@@ -1,4 +1,4 @@
-import NorthArrow from 'assets/gfx/symbol-north-arrow.svg';
+import NorthArrow from '@/assets/gfx/symbol-north-arrow.svg';
 import { useEffect, useState } from 'react';
 
 function MapNorthArrow({ map }) {

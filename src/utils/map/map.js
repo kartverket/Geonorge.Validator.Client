@@ -10,7 +10,7 @@ import WMTS, { optionsFromCapabilities } from 'ol/source/WMTS';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import VectorSource from 'ol/source/Vector';
 import { addValidationResultToFeatures } from './features';
-import { mapConfig } from 'config/map-config';
+import { mapConfig } from '@/config/map-config';
 import axios from 'axios';
 
 let wmtsOptions = null;

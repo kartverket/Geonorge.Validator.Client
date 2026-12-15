@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Tabs, Tab } from 'react-bootstrap';
-import { toggleFeatureInfo } from 'store/slices/mapSlice';
+import { toggleFeatureInfo } from '@/store/slices/mapSlice';
 import Feature from './Feature/Feature';
 import './FeatureInfo.scss';
 

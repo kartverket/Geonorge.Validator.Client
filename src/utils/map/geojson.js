@@ -1,4 +1,4 @@
-import { mapConfig } from 'config/map-config';
+import { mapConfig } from '@/config/map-config';
 
 export function createMapDocument(file, featureCollection, epsgCode, rules) {
    const projection = mapConfig.projections.find(projection => projection.epsg.code === epsgCode);

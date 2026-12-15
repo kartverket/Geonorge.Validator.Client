@@ -1,4 +1,4 @@
-import Rulesets from '../Rulesets/Rulesets';
+import Rulesets from '@/components/partials/Rulesets/Rulesets';
 
 function Information() {
    return (

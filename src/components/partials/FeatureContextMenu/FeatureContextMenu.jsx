@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { getSymbolById } from 'utils/map/helpers';
+import { getSymbolById } from '@/utils/map/helpers';
 import './FeatureContextMenu.scss';
 
 function FeatureContextMenu({ map, data, symbols, onFeatureSelect }) {

@@ -1,15 +1,15 @@
 import React, { Fragment, useCallback, useContext, useEffect, useState } from 'react';
 import ReactFiles from 'react-files';
 import { Button, Spinner } from 'react-bootstrap';
-import UploadFileList from '../UploadFileList/UploadFileList';
+import UploadFileList from '@/components/partials/UploadFileList/UploadFileList';
 import { filesize } from 'filesize';
 import Url from 'url-parse';
-import { Tooltip } from 'components/custom-elements';
+import { Tooltip } from '@/components/custom-elements';
 import { useWizard } from 'react-use-wizard';
-import { ValidationContext } from 'context';
-import { useApi } from 'hooks';
+import { ValidationContext } from '@/context';
+import { useApi } from '@/hooks';
 import { useSelector } from 'react-redux';
-import { getSchemaUriFromFiles } from 'utils/file-helper';
+import { getSchemaUriFromFiles } from '@/utils/file-helper';
 import ReactSelect from 'react-select';
 import './FileSelector.scss';
 

@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { useCallback } from 'react';
 import { useDispatch } from 'react-redux';
-import { openModal } from 'store/slices/modalSlice';
-import { setUploadProgress, toggleLoading } from 'store/slices/progressSlice';
+import { openModal } from '@/store/slices/modalSlice';
+import { setUploadProgress, toggleLoading } from '@/store/slices/progressSlice';
 
 export default function useApi() {
    const dispatch = useDispatch();

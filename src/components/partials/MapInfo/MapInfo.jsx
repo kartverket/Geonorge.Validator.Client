@@ -1,7 +1,7 @@
-import { mapConfig } from 'config/map-config';
+import { mapConfig } from '@/config/map-config';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getLayer } from 'utils/map/helpers';
-import { getScaleForResolution } from 'utils/map/scale';
+import { getLayer } from '@/utils/map/helpers';
+import { getScaleForResolution } from '@/utils/map/scale';
 import './MapInfo.scss';
 
 function MapInfo({ mapDocument, map }) {

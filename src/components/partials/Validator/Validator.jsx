@@ -1,9 +1,9 @@
-import { FileSelector, RuleSelector, Validation, WizardHeader } from 'components/partials'
+import { FileSelector, RuleSelector, Validation, WizardHeader } from '@/components/partials'
 import { useEffect, useState } from 'react';
 import { HubConnectionBuilder } from '@microsoft/signalr';
 import { Wizard } from 'react-use-wizard';
-import ValidationContext from 'context/ValidationContext';
-import { useApi } from 'hooks';
+import ValidationContext from '@/context/ValidationContext';
+import { useApi } from '@/hooks';
 import './Validator.scss';
 
 const SIGNAL_R_HUB_URL = import.meta.env.VITE_PUBLIC_SIGNAL_R_HUB_URL;

@@ -1,10 +1,10 @@
 import { Fragment, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { useApi } from 'hooks';
+import { useApi } from '@/hooks';
 import { Button, ProgressBar } from 'react-bootstrap';
-import { validateFilesForMapView } from 'utils/file-validator';
-import { ValidationContext } from 'context';
-import { ValidationResponse } from 'components/partials';
+import { validateFilesForMapView } from '@/utils/file-validator';
+import { ValidationContext } from '@/context';
+import { ValidationResponse } from '@/components/partials';
 import { useWizard } from 'react-use-wizard';
 import './Validation.scss';
 

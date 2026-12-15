@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Button, Modal } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
-import { closeModal } from 'store/slices/modalSlice';
-import { modalType } from '..';
+import { closeModal } from '@/store/slices/modalSlice';
+import { modalType } from '@/components/modals';
 
 function InvalidFileModal() {
    const TITLE = 'Ugyldig fil!';

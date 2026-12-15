@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Message from '../Message/Message';
+import Message from '@/components/partials/ValidationResponse/Message/Message';
 import './Messages.scss';
 
 function Messages({ messages, fileName }) {

@@ -1,5 +1,5 @@
 import { useDispatch } from 'react-redux';
-import { toggleLegend } from 'store/slices/mapSlice';
+import { toggleLegend } from '@/store/slices/mapSlice';
 
 function Symbol({ symbol }) {
    const dispatch = useDispatch();

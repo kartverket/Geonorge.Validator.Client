@@ -2,22 +2,14 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 
-const srcPath = dir => fileURLToPath(new URL(`./src/${dir}`, import.meta.url));
-
 export default defineConfig({
    plugins: [react()],
    // Behold VITE_PUBLIC_-prefikset fra create-react-app, slik at eksisterende .env-filer og byggepipelines fungerer uendret
    envPrefix: ['VITE_', 'VITE_PUBLIC_'],
    resolve: {
-      // Absolutte importer tilsvarende "baseUrl": "src" i jsconfig.json
+      // Tilsvarer "paths": { "@/*": ["./src/*"] } i jsconfig.json
       alias: {
-         assets: srcPath('assets'),
-         components: srcPath('components'),
-         config: srcPath('config'),
-         context: srcPath('context'),
-         hooks: srcPath('hooks'),
-         store: srcPath('store'),
-         utils: srcPath('utils')
+         '@': fileURLToPath(new URL('./src', import.meta.url))
       }
    },
    css: {

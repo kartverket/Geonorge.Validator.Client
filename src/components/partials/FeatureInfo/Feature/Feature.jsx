@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
-import { getPropertyList } from 'utils/map/feature-info';
-import { getSymbolById, zoomTo, zoomToGeometry } from 'utils/map/helpers';
+import { getPropertyList } from '@/utils/map/feature-info';
+import { getSymbolById, zoomTo, zoomToGeometry } from '@/utils/map/helpers';
 
 function Feature({ feature, map, symbols }) {
    function renderId(feature) {

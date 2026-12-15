@@ -1,17 +1,17 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FeatureContextMenu, FeatureInfo, GenericLegend, MapInfo, MapNorthArrow, ScaleBar, ValidationErrors } from 'components/partials';
+import { FeatureContextMenu, FeatureInfo, GenericLegend, MapInfo, MapNorthArrow, ScaleBar, ValidationErrors } from '@/components/partials';
 import { ZoomToExtent } from 'ol/control';
 import { click } from 'ol/events/condition';
 import { Select } from 'ol/interaction';
 import { useDispatch, useSelector } from 'react-redux';
-import { toggleMapLoading } from 'store/slices/progressSlice';
-import { toggleFeatureInfo } from 'store/slices/mapSlice';
-import { setActiveTab } from 'store/slices/tabSlice';
-import { addGenericLegendToFeatures, addGeometryInfo, highlightSelectedFeatures, toggleFeatures } from 'utils/map/features';
-import { debounce, getLayer } from 'utils/map/helpers';
-import { createGenericLegend } from 'utils/map/legend';
-import { createMap } from 'utils/map/map';
-import { addGenericStyling, updateFeatureZIndex } from 'utils/map/styling';
+import { toggleMapLoading } from '@/store/slices/progressSlice';
+import { toggleFeatureInfo } from '@/store/slices/mapSlice';
+import { setActiveTab } from '@/store/slices/tabSlice';
+import { addGenericLegendToFeatures, addGeometryInfo, highlightSelectedFeatures, toggleFeatures } from '@/utils/map/features';
+import { debounce, getLayer } from '@/utils/map/helpers';
+import { createGenericLegend } from '@/utils/map/legend';
+import { createMap } from '@/utils/map/map';
+import { addGenericStyling, updateFeatureZIndex } from '@/utils/map/styling';
 import './MapView.scss';
 
 function MapView({ mapDocument, mapId }) {

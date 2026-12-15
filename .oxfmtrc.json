@@ -27,23 +27,14 @@
                 "elementNamePattern": ["**/*.helpers"]
             },
             {
-                "groupName": "features",
-                "elementNamePattern": ["@/features/**", "**/features/**"]
-            },
-            {
                 "groupName": "components",
                 "elementNamePattern": ["@/components/**", "**/components**"]
-            },
-            {
-                "groupName": "designsystem",
-                "elementNamePattern": ["dibk-designsystemet"]
             },
             {
                 "groupName": "icons",
                 "elementNamePattern": [
                     "**/*.svg*",
-                    "@navikt/aksel-icons",
-                    "@navikt/aksel-icons/**"
+                    "**/*.png*"
                 ]
             },
             {

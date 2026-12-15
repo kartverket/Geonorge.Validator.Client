@@ -1,6 +1,6 @@
 import Ruleset from './Ruleset';
-import { createSafeString } from 'utils/map/helpers';
-import { useApi } from 'hooks';
+import { createSafeString } from '@/utils/map/helpers';
+import { useApi } from '@/hooks';
 import { useEffect, useState } from 'react';
 import './Rulesets.scss';
 import { Tab, Tabs } from 'react-bootstrap';

@@ -1,6 +1,6 @@
 import React from 'react';
 import ValidatedFile from './ValidatedFile/ValidatedFile';
-import { JsonPrint } from 'components/custom-elements';
+import { JsonPrint } from '@/components/custom-elements';
 import { Tab, Tabs } from 'react-bootstrap';
 import ResponseRow from './ResponseRow/ResponseRow';
 import './ValidationResponse.scss';

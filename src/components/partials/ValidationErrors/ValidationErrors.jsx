@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { getFeatureById, getLayer, zoomTo } from 'utils/map/helpers';
-import { Rule } from 'components/partials';
+import { getFeatureById, getLayer, zoomTo } from '@/utils/map/helpers';
+import { Rule } from '@/components/partials';
 import './ValidationErrors.scss';
 
 function ValidationErrors({ map, validationResult, onMessageClick }) {

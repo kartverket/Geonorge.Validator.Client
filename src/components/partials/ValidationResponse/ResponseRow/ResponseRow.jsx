@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { groupBy } from 'utils/map/helpers';
-import Messages from '../Messages/Messages';
+import { groupBy } from '@/utils/map/helpers';
+import Messages from '@/components/partials/ValidationResponse/Messages/Messages';
 import './ResponseRow.scss';
 
 const getStatus = (status) => status === 'NOT_EXECUTED' ? 'skipped' : status.toLowerCase();

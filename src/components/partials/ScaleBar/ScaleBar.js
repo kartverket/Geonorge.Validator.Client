@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { createScaleBar } from 'utils/map/scale';
+import { createScaleBar } from '@/utils/map/scale';
 import './ScaleBar.scss';
 
 function ScaleBar({ map, numberOfSteps, minWidth }) {

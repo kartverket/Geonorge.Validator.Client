@@ -1,15 +1,15 @@
 import { Button, ProgressBar } from 'react-bootstrap';
-import { Tooltip } from 'components/custom-elements';
-import { useApi } from 'hooks';
+import { Tooltip } from '@/components/custom-elements';
+import { useApi } from '@/hooks';
 import { useSelector } from 'react-redux';
 import { useContext, useEffect, useState } from 'react';
-import MapViewContext from 'context/MapViewContext';
+import MapViewContext from '@/context/MapViewContext';
 import { useDispatch } from 'react-redux';
-import { createRandomId } from 'utils/map/helpers';
-import { setActiveTab } from 'store/slices/tabSlice';
-import { toggleMapLoading } from 'store/slices/progressSlice';
+import { createRandomId } from '@/utils/map/helpers';
+import { setActiveTab } from '@/store/slices/tabSlice';
+import { toggleMapLoading } from '@/store/slices/progressSlice';
 import './ValidatedFile.scss';
-import { createMapDocument } from 'utils/map/geojson';
+import { createMapDocument } from '@/utils/map/geojson';
 
 const MAP_DOCUMENT_API_URL = import.meta.env.VITE_PUBLIC_MAP_DOCUMENT_API_URL;
 

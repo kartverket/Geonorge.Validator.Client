@@ -1,4 +1,4 @@
-import { mapConfig } from 'config/map-config';
+import { mapConfig } from '@/config/map-config';
 import { filesize } from 'filesize';
 
 const MAX_FILE_SIZE_MAP = import.meta.env.VITE_PUBLIC_MAX_FILE_SIZE_MAP;

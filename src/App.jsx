@@ -1,10 +1,10 @@
 import { Fragment, useEffect, useState } from 'react';
-import { Footer, Information, MainNavigationContainer, MapView, Validator } from 'components/partials';
+import { Footer, Information, MainNavigationContainer, MapView, Validator } from '@/components/partials';
 import { Tabs, Tab } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
-import { setActiveTab } from 'store/slices/tabSlice';
-import { MapViewContext } from 'context';
-import { ErrorModal, InvalidFileModal } from 'components/modals';
+import { setActiveTab } from '@/store/slices/tabSlice';
+import { MapViewContext } from '@/context';
+import { ErrorModal, InvalidFileModal } from '@/components/modals';
 import './App.scss';
 
 const OPEN_API_URL = import.meta.env.VITE_PUBLIC_OPEN_API_URL;

@@ -1,7 +1,7 @@
 import { Fragment, useContext, useEffect, useState } from 'react';
 import { Button } from 'react-bootstrap';
 import { useWizard } from 'react-use-wizard';
-import { ValidationContext } from 'context';
+import { ValidationContext } from '@/context';
 import CheckboxTree from 'react-checkbox-tree';
 import './RuleSelector.scss';
 
