@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import './JsonPrint.scss';
 
 const jsonLineRegex = /^( *)("[\w]+": )?("[^"]*"|[\w.+-]*|\[\])?([,[{])?$/mg;
@@ -21,18 +21,19 @@ const replacer = (_, pIndent, pKey, pValue, pEnd) => {
 };
 
 function JsonPrint({ data }) {
-   const [htmlString, setHtmlString] = useState(null);
    const [copied, setCopied] = useState(false);
    const jsonPrintRef = useRef(null);
 
-   useEffect(
+   const htmlString = useMemo(
       () => {
-         const htmlStr = JSON.stringify(data, null, 2)
+         if (!data) {
+            return null;
+         }
+
+         return JSON.stringify(data, null, 2)
             .replace(/&/g, '&amp;').replace(/\\"/g, '&quot;')
             .replace(/</g, '&lt;').replace(/>/g, '&gt;')
             .replace(jsonLineRegex, replacer);
-
-         setHtmlString(htmlStr);
       },
       [data]
    );

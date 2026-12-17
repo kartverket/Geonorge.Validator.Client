@@ -151,10 +151,9 @@ function getHighlightStyle(feature) {
       width: 3
    });
 
-   const origStyleFunction = feature.getStyleFunction();
    let highlightStyle;
 
-   return (feature, resolution) => {
+   return feature => {
       if (feature.getGeometry().getType() === GeometryType.Point) {
          const image = feature.getStyle()[0]?.getImage();
 

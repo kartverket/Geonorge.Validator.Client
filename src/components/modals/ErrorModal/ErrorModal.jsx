@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Button, Modal } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
 import { closeModal } from '@/store/slices/modalSlice';
@@ -7,26 +6,12 @@ import { modalType } from '@/components/modals';
 function ErrorModal() {
    const TITLE = 'Feil!';
    const BODY = 'En feil har oppstått.';
-   const [show, setShow] = useState(false);
-   const [title, setTitle] = useState(null);
-   const [body, setBody] = useState(null);
-   const [className, setClassName] = useState(null);
-   const dispatch = useDispatch();   
-   const modals = useSelector(state => state.modals.added);
-
-   useEffect(
-      () => {
-         const modal = modals.find(modal => modal.type === modalType.ERROR);
-
-         if (modal) {
-            setShow(modal.visible);
-            setTitle(modal.title);
-            setBody(modal.body);
-            setClassName(modal.className);
-         }
-      },
-      [modals]
-   );
+   const dispatch = useDispatch();
+   const modal = useSelector(state => state.modals.added.find(modal => modal.type === modalType.ERROR));
+   const show = modal?.visible ?? false;
+   const title = modal?.title ?? null;
+   const body = modal?.body ?? null;
+   const className = modal?.className ?? null;
 
    function handleOnHide() {
       dispatch(closeModal({ type: modalType.ERROR }));

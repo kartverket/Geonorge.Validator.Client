@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Tabs, Tab } from 'react-bootstrap';
 import { toggleFeatureInfo } from '@/store/slices/mapSlice';
@@ -6,18 +6,17 @@ import Feature from './Feature/Feature';
 import './FeatureInfo.scss';
 
 function FeatureInfo({ map, features, symbols }) {
-   const [expanded, setExpanded] = useState(false);
    const [activeKey, setActiveKey] = useState(0);
    const featureInfo = useSelector(state => state.map.featureInfo);
+   const [prevFeatureInfo, setPrevFeatureInfo] = useState(featureInfo);
    const dispatch = useDispatch();
+   const expanded = featureInfo.expanded;
 
-   useEffect(
-      () => {
-         setExpanded(featureInfo.expanded);
-         setActiveKey(0);
-      },
-      [featureInfo]
-   );
+   // Gå tilbake til første fane når objektinfo åpnes eller lukkes på nytt
+   if (featureInfo !== prevFeatureInfo) {
+      setPrevFeatureInfo(featureInfo);
+      setActiveKey(0);
+   }
 
    function toggle() {
       dispatch(toggleFeatureInfo({ expanded: !expanded }));

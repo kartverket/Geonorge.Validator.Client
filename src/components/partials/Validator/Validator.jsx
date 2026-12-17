@@ -17,7 +17,14 @@ function Validator() {
    const [schemaUri, setSchemaUri] = useState(null);
    const [rulesets, setRulesets] = useState([]);
    const [skippedRules, setSkippedRules] = useState([]);
-   const [connection, setConnection] = useState(null);
+   const [connection] = useState(
+      () => new HubConnectionBuilder()
+         .withUrl(SIGNAL_R_HUB_URL)
+         .withAutomaticReconnect({
+            nextRetryDelayInMilliseconds: () => 5000
+         })
+         .build()
+   );
    const [connectionId, setConnectionId] = useState(null);
    const [notification, setNotification] = useState(null);
    const { get } = useApi();
@@ -36,25 +43,7 @@ function Validator() {
 
    useEffect(
       () => {
-         const newConnection = new HubConnectionBuilder()
-            .withUrl(SIGNAL_R_HUB_URL)
-            .withAutomaticReconnect({
-               nextRetryDelayInMilliseconds: _ => 5000
-            })
-            .build();
-
-         newConnection.onreconnected(connectionId => setConnectionId(connectionId));
-
-         setConnection(newConnection);
-      },
-      []
-   );
-
-   useEffect(
-      () => {
-         if (!connection) {
-            return;
-         }
+         connection.onreconnected(connectionId => setConnectionId(connectionId));
 
          async function connect() {
             try {

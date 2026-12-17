@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Overlay } from 'react-bootstrap';
 
 const defaultStyle = {
@@ -14,27 +14,27 @@ const defaultStyle = {
 
 function Tooltip({ trigger, tooltip, style }) {
    const [show, setShow] = useState(false);
-   const target = useRef(null);
+   const [target, setTarget] = useState(null);
 
    if (!React.isValidElement(trigger)) {
       return null;
    }
 
    const clonedTrigger = React.cloneElement(trigger, {
-      ref: target,
+      ref: setTarget,
       onMouseEnter: () => setShow(true),
       onMouseLeave: () => setShow(false)
    });
 
-   const styling = {...defaultStyle, ...(style || {})}
+   const styling = { ...defaultStyle, ...style };
 
    return (
       <React.Fragment>
          {clonedTrigger}
 
-         <Overlay target={target.current} show={show} placement="top" transition={false}>
+         <Overlay target={target} show={show} placement="top" transition={false}>
             {               
-               ({ placement, arrowProps, show: _show, popper, ...props }) => (
+               ({ placement: _placement, arrowProps: _arrowProps, show: _show, popper: _popper, ...props }) => (
                   <div {...props} style={{ ...styling, ...props.style }}>
                      {tooltip}
                   </div>

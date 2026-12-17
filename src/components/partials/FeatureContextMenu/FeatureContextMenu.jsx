@@ -5,7 +5,17 @@ import './FeatureContextMenu.scss';
 function FeatureContextMenu({ map, data, symbols, onFeatureSelect }) {
    const [visible, setVisible] = useState(false);
    const [posistion, setPosition] = useState({ top: 0, left: 0 });
+   const [prevData, setPrevData] = useState(data);
    const menuElement = useRef(null);
+
+   // Vis menyen når den får nye data (dvs. flere objekter er klikket)
+   if (data !== prevData) {
+      setPrevData(data);
+
+      if (map && data) {
+         setVisible(true);
+      }
+   }
 
    const { handleClickOutside, closeMenu } = useMemo(
       () => {
@@ -55,7 +65,6 @@ function FeatureContextMenu({ map, data, symbols, onFeatureSelect }) {
             return;
          }
 
-         setVisible(true);
          map.once('movestart', () => closeMenu());
          document.addEventListener('mousedown', handleClickOutside);
       },

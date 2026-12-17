@@ -1,4 +1,4 @@
-import { Fragment, useContext, useEffect, useState } from 'react';
+import { Fragment, useContext, useEffect, useMemo, useState } from 'react';
 import { Button } from 'react-bootstrap';
 import { useWizard } from 'react-use-wizard';
 import { ValidationContext } from '@/context';
@@ -6,11 +6,26 @@ import CheckboxTree from 'react-checkbox-tree';
 import './RuleSelector.scss';
 
 function RuleSelector() {
-   const [checked, setChecked] = useState([]);
-   const [expanded, setExpanded] = useState([]);
-   const [ruleIds, setRuleIds] = useState([]);
    const { rulesets, setSkippedRules } = useContext(ValidationContext);
    const { previousStep, nextStep } = useWizard();
+
+   const ruleIds = useMemo(
+      () => rulesets
+         .flatMap(ruleset => ruleset.groups)
+         .flatMap(group => group.rules)
+         .map(rule => rule.id),
+      [rulesets]
+   );
+
+   const [checked, setChecked] = useState(ruleIds);
+   const [expanded, setExpanded] = useState([]);
+   const [prevRuleIds, setPrevRuleIds] = useState(ruleIds);
+
+   // Velg alle regler på nytt når regelsettene endres
+   if (ruleIds !== prevRuleIds) {
+      setPrevRuleIds(ruleIds);
+      setChecked(ruleIds);
+   }
 
    useEffect(
       () => {
@@ -20,19 +35,6 @@ function RuleSelector() {
          }
       },
       [ruleIds, checked, setSkippedRules]
-   );
-
-   useEffect(
-      () => {
-         const ids = rulesets
-            .flatMap(ruleset => ruleset.groups)
-            .flatMap(group => group.rules)
-            .map(rule => rule.id);
-
-         setRuleIds(ids);
-         setChecked(ids);
-      },
-      [rulesets]
    );
 
    const nodes = rulesets

@@ -11,17 +11,9 @@ const OPEN_API_URL = import.meta.env.VITE_PUBLIC_OPEN_API_URL;
 
 function App() {
    const [mapViews, setMapViews] = useState([]);
-   const [activeTabKey, setActiveTabKey] = useState(null);
    const [fullscreen, setFullscreen] = useState(false);
-   const activeTab = useSelector(state => state.tab.activeTab);
+   const activeTabKey = useSelector(state => state.tab.activeTab);
    const dispatch = useDispatch();
-
-   useEffect(
-      () => {
-         setActiveTabKey(activeTab);
-      },
-      [activeTab]
-   );
 
    useEffect(
       () => {
@@ -66,7 +58,6 @@ function App() {
       event.stopPropagation();
       
       const filtered = mapViews.filter(mapView => mapView.mapId !== mapId);
-      setActiveTabKey('validator');
       handleTabSelect('validator');
       setMapViews(filtered);
    }

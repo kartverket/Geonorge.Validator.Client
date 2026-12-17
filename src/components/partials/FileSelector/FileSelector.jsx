@@ -22,7 +22,6 @@ const RULESETS_API_TASK_ID = 'rule-selector';
 
 function FileSelector() {
    const { files, setFiles, schemas, setSchemas, schemaRegistryOptions, schemaUri, setSchemaUri, setRulesets } = useContext(ValidationContext);
-   const [fileSizeTotal, setFileSizeTotal] = useState(0);
    const [schemaVersionOptions, setSchemaVersionOptions] = useState([]);
    const [selectedSchemaRegistryEntry, setSelectedSchemaRegistryEntry] = useState(null);
    const [selectedSchemaVersion, setSelectedSchemaVersion] = useState(null);
@@ -30,17 +29,10 @@ function FileSelector() {
    const { handleStep, nextStep } = useWizard();
    const { post } = useApi();
 
-   useEffect(
-      () => {
-         const fileSizeTotal = files
-            .concat(schemas)
-            .map(file => file.size)
-            .reduce((size1, size2) => size1 + size2, 0);
-
-         setFileSizeTotal(fileSizeTotal);
-      },
-      [files, schemas]
-   );
+   const fileSizeTotal = files
+      .concat(schemas)
+      .map(file => file.size)
+      .reduce((size1, size2) => size1 + size2, 0);
 
    useEffect(
       () => {
@@ -106,11 +98,9 @@ function FileSelector() {
 
          if (files.length) {
             getGeonorgeSchemaFromFiles();
-         } else {
-            handleSchemaRegistrySelectChange(null);
          }
       },
-      [files, schemaRegistryOptions, handleSchemaRegistrySelectChange]
+      [files, schemaRegistryOptions]
    );
 
    handleStep(async () => {
@@ -138,7 +128,13 @@ function FileSelector() {
    }
 
    function handleFileRemoved(file) {
-      setFiles(files.filter(f => f !== file));
+      const remaining = files.filter(f => f !== file);
+      setFiles(remaining);
+
+      // Nullstill valgt applikasjonsskjema når siste fil fjernes
+      if (!remaining.length) {
+         handleSchemaRegistrySelectChange(null);
+      }
    }
 
    function handleSchemaAdded(added) {

@@ -2,7 +2,7 @@ import { Button, ProgressBar } from 'react-bootstrap';
 import { Tooltip } from '@/components/custom-elements';
 import { useApi } from '@/hooks';
 import { useSelector } from 'react-redux';
-import { useContext, useEffect, useState } from 'react';
+import { useContext } from 'react';
 import MapViewContext from '@/context/MapViewContext';
 import { useDispatch } from 'react-redux';
 import { createRandomId } from '@/utils/map/helpers';
@@ -15,18 +15,11 @@ const MAP_DOCUMENT_API_URL = import.meta.env.VITE_PUBLIC_MAP_DOCUMENT_API_URL;
 
 function ValidatedFile({ file, rules }) {
    const [mapViews, setMapViews] = useContext(MapViewContext);
-   const [showProgressBar, setShowProgressBar] = useState(false);
    const mapLoading = useSelector(state => state.progress.mapLoading);
    const uploadProgress = useSelector(state => state.progress.uploadProgress);
    const { post } = useApi();
    const dispatch = useDispatch();
-
-   useEffect(
-      () => {
-         setShowProgressBar(uploadProgress.taskId === file.fileName);
-      },
-      [uploadProgress, file.fileName]
-   );
+   const showProgressBar = uploadProgress.taskId === file.fileName;
 
    async function showInMap(file) {
       let index = mapViews.findIndex(mapView => mapView.mapDocument.fileName === file.blob.name);
@@ -58,7 +51,7 @@ function ValidatedFile({ file, rules }) {
 
       try {
          mapDocument = await post(file.name, MAP_DOCUMENT_API_URL, formData, { headers: { 'Content-Type': 'multipart/form-data' } });
-      } catch (error) {
+      } catch {
          dispatch(toggleMapLoading({ mapLoading: false }));         
          return null;   
       }
