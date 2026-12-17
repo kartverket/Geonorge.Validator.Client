@@ -1,29 +1,29 @@
 .validation-errors {
-   bottom: 0;
-   right: 0;
-   width: 500px;
-   position: absolute;
-   border-bottom: 0 !important;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 500px;
+    border-bottom: 0 !important;
 
-   .box-header {
-      background-color: #db3636 !important;
-      border-bottom: 1px solid #db3636 !important;
-   }
+    .box-header {
+        background-color: #db3636 !important;
+        border-bottom: 1px solid #db3636 !important;
+    }
 
-   &:not(.box-expanded) {
-      width: auto !important;
+    &:not(.box-expanded) {
+        width: auto !important;
 
-      .box-header {
-         border-bottom: 0 !important;
-      }
+        .box-header {
+            border-bottom: 0 !important;
+        }
 
-      .box-content {
-         display: none !important;
-      }
-   }
+        .box-content {
+            display: none !important;
+        }
+    }
 
-   .rules {
-      max-height: 375px;
-      overflow-y: auto;
-   }
+    .rules {
+        max-height: 375px;
+        overflow-y: auto;
+    }
 }

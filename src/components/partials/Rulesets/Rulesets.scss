@@ -1,144 +1,144 @@
 .ruleset {
-   margin-bottom: 20px;
+    margin-bottom: 20px;
 
-   h4 {
-      border-bottom: 1px solid #dee2e6;
-      margin: 0;
-      padding: 0 8px;
-      height: 39px;
-      line-height: 39px;
-   }
+    h4 {
+        height: 39px;
+        padding: 0 8px;
+        margin: 0;
+        line-height: 39px;
+        border-bottom: 1px solid #dee2e6;
+    }
 
-   &:last-child {
-      margin-bottom: -1px;
-   }
+    &:last-child {
+        margin-bottom: -1px;
+    }
 
-   .rules {
-      font-size: 14px;
-      border-bottom: 1px solid #ddd;
+    .rules {
+        font-size: 14px;
+        border-bottom: 1px solid #ddd;
 
-      &:first-child .info {
-         border-top: 0 none;
-      }
+        &:first-child .info {
+            border-top: 0 none;
+        }
 
-      .rule {
-         user-select: none;
-         border-bottom: 1px solid #dddddd;
-         padding: 8px;
-         font-size: 0;
-         display: flex;
-         min-height: 39px;
+        .rule {
+            display: flex;
+            min-height: 39px;
+            padding: 8px;
+            font-size: 0;
+            user-select: none;
+            border-bottom: 1px solid #ddd;
 
-         &:last-child {
-            border-bottom: 0;
-         }
-
-         > * {
-            align-self: center;
-            font-size: 13px;
-         }
-
-         .type {
-            width: 12%;
-            text-transform: uppercase;
-         }
-
-         .name {
-            width: 76%;
-
-            .documentation {
-               margin-left: 10px;
+            &:last-child {
+                border-bottom: 0;
             }
 
-            .description {
-               font-size: 12px;
-               display: block;
-               margin-top: 2px;
+            > * {
+                align-self: center;
+                font-size: 13px;
             }
-         }
 
-         .id {
-            width: 12%;
-            text-align: right;
-            font-size: 12px;
-         }
-      }
-   }
+            .type {
+                width: 12%;
+                text-transform: uppercase;
+            }
+
+            .name {
+                width: 76%;
+
+                .documentation {
+                    margin-left: 10px;
+                }
+
+                .description {
+                    display: block;
+                    margin-top: 2px;
+                    font-size: 12px;
+                }
+            }
+
+            .id {
+                width: 12%;
+                font-size: 12px;
+                text-align: right;
+            }
+        }
+    }
 }
 
 .rulesets {
-   display: flex;
-   flex-direction: column;
-   flex-grow: 1;
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
 
-   .rulesets-tabs {
-      display: flex;
-      width: 100%;
-      margin-top: 10px;
-      flex-grow: 1;
-      min-height: 0;
-      height: 1px;
-   
-      .nav-tabs {
-         width: 300px;
-         flex-direction: column;
-         border-bottom: 0;
-   
-         .nav-item {
-            border-left: 1px solid #dee2e6;
-   
-            &:first-child {
-               border-top: 1px solid #dee2e6;
+    .rulesets-tabs {
+        display: flex;
+        flex-grow: 1;
+        width: 100%;
+        height: 1px;
+        min-height: 0;
+        margin-top: 10px;
+
+        .nav-tabs {
+            flex-direction: column;
+            width: 300px;
+            border-bottom: 0;
+
+            .nav-item {
+                border-left: 1px solid #dee2e6;
+
+                &:first-child {
+                    border-top: 1px solid #dee2e6;
+                }
             }
-         }
-   
-         .nav-link {
-            padding: 0 15px;
-            height: 39px;
-            border: 0 !important;
-            border-bottom: 1px solid #dee2e6 !important;
-            font-weight: 400;
-            color: #212529;
-            border-radius: 0;
-            margin-bottom: 0;
-            background-color: #f8f8f8;
-            border-right: 0 !important;
-            border-top: 0;
-            width: 100%;
-            text-align: left;
-   
-            &.active {
-               background-color: #ffffff;
-               border: 0;
-               border-left: 1px solid #dee2e6;
-               position: relative;
-               cursor: default;
-               z-index: 1;
-   
-               &::before {
-                  content: "";
-                  display: block;
-                  position: absolute;
-                  top: -3px;
-                  left: -1px;
-                  height: 5px;
-                  width: calc(100% + 2px);
-                  background-color: #fe5000;
-               }
+
+            .nav-link {
+                width: 100%;
+                height: 39px;
+                padding: 0 15px;
+                margin-bottom: 0;
+                font-weight: 400;
+                color: #212529;
+                text-align: left;
+                background-color: #f8f8f8;
+                border: 0 !important;
+                border-top: 0;
+                border-right: 0 !important;
+                border-bottom: 1px solid #dee2e6 !important;
+                border-radius: 0;
+
+                &.active {
+                    position: relative;
+                    z-index: 1;
+                    cursor: default;
+                    background-color: #fff;
+                    border: 0;
+                    border-left: 1px solid #dee2e6;
+
+                    &::before {
+                        position: absolute;
+                        top: -3px;
+                        left: -1px;
+                        display: block;
+                        width: calc(100% + 2px);
+                        height: 5px;
+                        content: '';
+                        background-color: #fe5000;
+                    }
+                }
+
+                &:first-child {
+                    border-top: 1px solid #dee2e6;
+                }
             }
-   
-            &:first-child {
-               border-top: 1px solid #dee2e6;
-            }
-         }
-      }
-   
-      .tab-content {
-         width: calc(100% - 300px);
-         border-top: 1px solid #dee2e6;
-         overflow-y: auto;
-         overscroll-behavior: contain;
-         min-height: 0;
-      }
-   }
+        }
+
+        .tab-content {
+            width: calc(100% - 300px);
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            border-top: 1px solid #dee2e6;
+        }
+    }
 }

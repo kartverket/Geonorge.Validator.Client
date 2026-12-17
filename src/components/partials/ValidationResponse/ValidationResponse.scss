@@ -1,40 +1,39 @@
 .response-container {
-   display: flex;
-   flex-direction: column;
-   flex-grow: 1;
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
 
-   .tab-content {
-      flex-grow: 1;
-   }
+    .tab-content {
+        flex-grow: 1;
+    }
 
-   .passed::before {
-      background-image: url('../../../assets/gfx/icon-passed.svg');
-   }
+    .passed::before {
+        background-image: url('../../../assets/gfx/icon-passed.svg');
+    }
 
-   .failed::before {
-      background-image: url('../../../assets/gfx/icon-failed.svg');
-   }
+    .failed::before {
+        background-image: url('../../../assets/gfx/icon-failed.svg');
+    }
 
-   .passed,
-   .failed {
-      display: flex;
-      align-items: center;
-      font-weight: 500;
+    .passed,
+    .failed {
+        display: flex;
+        align-items: center;
+        font-weight: 500;
 
-      &::before {
-         content: '';
-         background-repeat: no-repeat;
-         background-position: center left;
-         background-size: 21px;
-         width: 21px;
-         height: 21px;
-         margin-right: 5px;
-      }
-   }
+        &::before {
+            width: 21px;
+            height: 21px;
+            margin-right: 5px;
+            content: '';
+            background-repeat: no-repeat;
+            background-position: center left;
+            background-size: 21px;
+        }
+    }
 
-   .summary {
-      margin-bottom: 20px;
-      line-height: 22px;
-   }
+    .summary {
+        margin-bottom: 20px;
+        line-height: 22px;
+    }
 }
-

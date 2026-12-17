@@ -1,78 +1,78 @@
 .messages {
-   &:last-child {
-      ol {
-         border-bottom: 0;
-      }
+    &:last-child {
+        ol {
+            border-bottom: 0;
+        }
 
-      .expand-link:not(.expand-link--expanded) {
-         margin-bottom: 8px;
-      }
-   }
+        .expand-link:not(.expand-link--expanded) {
+            margin-bottom: 8px;
+        }
+    }
 
-   .expand-link {
-      margin-left: 128px;
-      font-size: 12px;      
-      padding: 10px 0 0 0;
-      text-decoration: none;
-   }
+    .expand-link {
+        padding: 10px 0 0;
+        margin-left: 128px;
+        font-size: 12px;
+        text-decoration: none;
+    }
 
-   .expand-link + ol {
-      border-top: 1px dashed #dee2e6;
-      margin-top: 7px;
-   }
+    .expand-link + ol {
+        margin-top: 7px;
+        border-top: 1px dashed #dee2e6;
+    }
 
-   ol {
-      font-size: 12px;
-      margin: 0;
-      padding: 10px 20px 10px 140px;
-      max-height: 300px;
-      overflow-y: auto;
-      overflow-wrap: anywhere;
-      border-bottom: 1px dashed #dee2e6;
+    ol {
+        max-height: 300px;
+        padding: 10px 20px 10px 140px;
+        margin: 0;
+        overflow-y: auto;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+        border-bottom: 1px dashed #dee2e6;
 
-      li {
-         padding-left: 5px;
-         margin-bottom: 5px;
+        li {
+            padding-left: 5px;
+            margin-bottom: 5px;
 
-         &:last-child {
-            margin-bottom: 0;
-         }
-
-         button {
-            border: 0;
-            font-size: 12px !important;
-            vertical-align: 0;
-            color: unset;
-            text-decoration: none;
-            text-align: left;
-            user-select: text;
-            
-            &:hover {
-               text-decoration: underline;
-               color: unset;
-            }
-         }
-
-         .message-info {
-            padding: 5px 16px;
-            display: none;
-
-            &.message-info--expanded {
-               display: block;
+            &:last-child {
+                margin-bottom: 0;
             }
 
-            .message-info__row {
-               display: flex;
+            button {
+                font-size: 12px !important;
+                vertical-align: 0;
+                color: unset;
+                text-align: left;
+                text-decoration: none;
+                user-select: text;
+                border: 0;
 
-               .message-info__row__label {
-                  width: 12%;
-               }
-
-               .message-info__row__value {
-                  width: 88%;
-               }
+                &:hover {
+                    color: unset;
+                    text-decoration: underline;
+                }
             }
-         }
-      }
-   }
+
+            .message-info {
+                display: none;
+                padding: 5px 16px;
+
+                &.message-info--expanded {
+                    display: block;
+                }
+
+                .message-info__row {
+                    display: flex;
+
+                    .message-info__row__label {
+                        width: 12%;
+                    }
+
+                    .message-info__row__value {
+                        width: 88%;
+                    }
+                }
+            }
+        }
+    }
 }

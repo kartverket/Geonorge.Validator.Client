@@ -20,5 +20,3 @@ const root = createRoot(container);
       </React.StrictMode>
    );
 })();
-
-

@@ -1,16 +1,16 @@
 import { configureStore } from '@reduxjs/toolkit';
-import progressReducer from './slices/progressSlice';
 import mapReducer from './slices/mapSlice';
 import modalReducer from './slices/modalSlice';
-import tabReducer from './slices/tabSlice';
 import notificationReducer from './slices/notificationSlice';
+import progressReducer from './slices/progressSlice';
+import tabReducer from './slices/tabSlice';
 
 export default configureStore({
-   reducer: {
-      progress: progressReducer,
-      map: mapReducer,
-      modals: modalReducer,
-      tab: tabReducer,
-      notification: notificationReducer
-   }
+    reducer: {
+        progress: progressReducer,
+        map: mapReducer,
+        modals: modalReducer,
+        tab: tabReducer,
+        notification: notificationReducer,
+    },
 });

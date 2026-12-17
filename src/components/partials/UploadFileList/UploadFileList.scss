@@ -1,87 +1,88 @@
 .file-list {
-   display: flex;
-   flex-direction: column;
-   margin-bottom: 15px;
-   border: 1px solid #dee2e6;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    border: 1px solid #dee2e6;
 
-   .file {
-      display: flex;
-      border-top: 1px solid #dee2e6;
-      padding: 10px;
+    .file {
+        display: flex;
+        padding: 10px;
+        border-top: 1px solid #dee2e6;
 
-      &:first-child {
-         margin-top: 0;
-         border: 0 none;
-      }
-   }
+        &:first-child {
+            margin-top: 0;
+            border: 0 none;
+        }
+    }
 
-   .type {
-      width: 34px;
-   }
+    .type {
+        width: 34px;
+    }
 
-   .info {
-      width: calc(100% - 46px);
-      flex-direction: column;
-      display: flex;
-      justify-content: center;
-      padding: 0 10px;
+    .info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: calc(100% - 46px);
+        padding: 0 10px;
 
-      .name {
-         overflow: hidden;
-         white-space: nowrap;
-         text-overflow: ellipsis;
-      }
-   }
+        .name {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
 
-   .remove {
-      width: 12px;
-      align-items: center;
-      display: flex;
-      justify-content: flex-end;
+    .remove {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        width: 12px;
 
-      button {
-         background: url("../../../assets/gfx/icon-remove.svg") no-repeat center center;
-         border: 0 none;
-         width: 12px;
-         height: 12px;
-         padding: 0;
-         background-size: 12px;
-         opacity: 0.6;
-      }
-   }
+        button {
+            width: 12px;
+            height: 12px;
+            padding: 0;
+            background: url('../../../assets/gfx/icon-remove.svg') no-repeat
+                center center;
+            background-size: 12px;
+            border: 0 none;
+            opacity: 0.6;
+        }
+    }
 
-   .icon {
-      width: 34px;
-      height: 44px;
-      background-size: 34px 44px;
-      display: flex;
-      justify-content: center;
+    .icon {
+        display: flex;
+        justify-content: center;
+        width: 34px;
+        height: 44px;
+        background-size: 34px 44px;
 
-      &.icon--gml {
-         background-image: url("../../../assets/gfx/icon-gml.svg");
-      }
+        &.icon--gml {
+            background-image: url('../../../assets/gfx/icon-gml.svg');
+        }
 
-      &.icon--xml {
-         background-image: url("../../../assets/gfx/icon-xml.svg");
-      }
+        &.icon--xml {
+            background-image: url('../../../assets/gfx/icon-xml.svg');
+        }
 
-      &.icon--xsd {
-         background-image: url("../../../assets/gfx/icon-xsd.svg");
-      }
+        &.icon--xsd {
+            background-image: url('../../../assets/gfx/icon-xsd.svg');
+        }
 
-      &.icon--json,
-      &.icon--geojson {
-         background-image: url("../../../assets/gfx/icon-json.svg");
-      }
+        &.icon--json,
+        &.icon--geojson {
+            background-image: url('../../../assets/gfx/icon-json.svg');
+        }
 
-      span {
-         display: flex;
-         align-self: end;
-         text-transform: uppercase;
-         color: #ffffff;
-         font-family: 'OpenSans-SemiBold', sans-serif;
-         font-size: 10px;
-         font-weight: 500;
-      }
-   }
+        span {
+            display: flex;
+            align-self: end;
+            font-family: OpenSans-SemiBold, sans-serif;
+            font-size: 10px;
+            font-weight: 500;
+            color: #fff;
+            text-transform: uppercase;
+        }
+    }
 }

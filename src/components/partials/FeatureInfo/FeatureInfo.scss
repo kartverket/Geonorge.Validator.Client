@@ -1,161 +1,162 @@
 .feature-info {
-   border-top: 0 !important;
-   position: absolute;
-   top: 0;
-   right: 0;
-   width: 500px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 500px;
+    border-top: 0 !important;
 
-   .nav {
-      display: inline-flex;
-      flex-direction: column;
-      position: absolute;
-      left: -39px;
-      top: 30px;
-      border-bottom: 0;
+    .nav {
+        position: absolute;
+        top: 30px;
+        left: -39px;
+        display: inline-flex;
+        flex-direction: column;
+        border-bottom: 0;
 
-      .nav-item {
-         button {
+        .nav-item {
+            button {
+                border-bottom: 0 !important;
+            }
+
+            &:last-child button {
+                border-bottom: 1px solid #8aaec3 !important;
+            }
+        }
+
+        .nav-link {
+            width: 40px;
+            height: 40px;
+            color: #333;
+            background: #f1f1f1;
+            transition: none !important;
+
+            &:hover {
+                border-color: #8aaec3;
+            }
+        }
+
+        .nav-link.active {
+            font-weight: 500;
+            background: #fff;
+            border-right: 0 !important;
+
+            &::before {
+                content: none;
+            }
+        }
+
+        .nav-link,
+        .nav-link.active {
+            border: 1px solid #8aaec3;
+            border-radius: 0;
+        }
+    }
+
+    .tab-content {
+        border: none;
+    }
+
+    .box-header::after {
+        transform: rotate(-90deg) !important;
+    }
+
+    &:not(.box-expanded) {
+        width: 100px !important;
+
+        .box-header {
+            justify-content: center;
             border-bottom: 0 !important;
-         }
 
-         &:last-child button {
-            border-bottom: 1px solid #8aaec3 !important;
-         }
-      }
+            &::after {
+                transform: rotate(90deg) !important;
+            }
+        }
 
-      .nav-link {
-         background: #f1f1f1;
-         color: #333333;
-         transition: none !important;
-         width: 40px;
-         height: 40px;
+        .box-content {
+            display: none !important;
+        }
+    }
 
-         &:hover {
-            border-color: #8aaec3;
-         }
-      }
+    .feature {
+        margin-bottom: 30px;
 
-      .nav-link.active {
-         border-right: 0 !important;
-         font-weight: 500;
-         background: #ffffff;
+        .box-row {
+            margin-bottom: 3px !important;
 
-         &::before {
-            content: none;
-         }
-      }
+            .value {
+                max-height: unset !important;
+                overflow-y: unset !important;
+            }
+        }
 
-      .nav-link,
-      .nav-link.active {
-         border-radius: 0;
-         border: 1px solid #8aaec3;
-      }
-   }
+        .divider {
+            margin: 10px 0 6px;
+            border-bottom: 1px dashed #d5d5d5;
+        }
 
-   .tab-content {
-      border: none;
-   }
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
 
-   .box-header::after {
-      transform: rotate(-90deg) !important;
-   }
+    .feature-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
 
-   &:not(.box-expanded) {
-      width: 100px !important;
+        img,
+        .no-legend {
+            width: 33px;
+            height: 33px;
+            margin-right: 10px;
+        }
 
-      .box-header {
-         border-bottom: 0 !important;
-         justify-content: center;
+        .name {
+            margin-right: 5px;
+            font-size: 13px;
+            font-weight: 500;
+        }
 
-         &::after {
-            transform: rotate(90deg) !important;
-         }      
-      }
+        .zoom {
+            width: 33px;
+            height: 33px;
+            padding: 0;
+            background: url('../../../assets/gfx/icon-zoom.svg') no-repeat
+                center center;
+            border: 0;
+        }
+    }
 
-      .box-content {
-         display: none !important;
-      }
-   }
+    .feature-content {
+        max-height: 400px;
+        overflow-y: auto;
+    }
 
-   .feature {
-      margin-bottom: 30px;
+    .error-messages {
+        margin-top: 10px;
 
-      .box-row {
-         margin-bottom: 3px !important;
+        h5 {
+            margin-bottom: 5px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #db3636;
+        }
 
-         .value {
-            max-height: unset !important;
-            overflow-y: unset !important;
-         }
-      }
+        ol {
+            max-height: 150px;
+            padding: 0 16px;
+            margin-bottom: 0;
+            overflow-y: auto;
+        }
 
-      .divider {
-         border-bottom: 1px dashed #d5d5d5;
-         margin: 10px 0 6px 0;
-      }
+        span[role='button'] {
+            margin-left: 10px;
+            color: #db3636;
+            text-decoration: underline;
 
-      &:last-child {
-         margin-bottom: 0;
-      }
-   }
-
-   .feature-header {
-      display: flex;
-      align-items: center;
-      margin-bottom: 10px;
-
-      img,
-      .no-legend {
-         width: 33px;
-         height: 33px;
-         margin-right: 10px;
-      }
-
-      .name {
-         font-size: 13px;
-         font-weight: 500;
-         margin-right: 5px;
-      }
-
-      .zoom {
-         background: url("../../../assets/gfx/icon-zoom.svg") no-repeat center center;
-         width: 33px;
-         height: 33px;
-         border: 0;
-         padding: 0;
-      }
-   }
-
-   .feature-content {
-      max-height: 400px;
-      overflow-y: auto;
-   }
-
-   .error-messages {
-      margin-top: 10px;
-
-      h5 {
-         font-weight: 500;
-         margin-bottom: 5px;
-         font-size: 13px;
-         color: #db3636;
-      }
-
-      ol {
-         padding: 0 16px;
-         margin-bottom: 0;
-         max-height: 150px;
-         overflow-y: auto;
-      }
-
-      span[role=button] {
-         color: #db3636;
-         text-decoration: underline;
-         margin-left: 10px;
-
-         &:hover {
-            text-decoration: none;
-         }
-      }
-   }
+            &:hover {
+                text-decoration: none;
+            }
+        }
+    }
 }

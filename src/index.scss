@@ -1,57 +1,57 @@
-@import "bootstrap/scss/bootstrap";
-@import "ol/ol.css";
-@import "./styles/buttons";
-@import "./styles/dialogs";
-@import "./styles/forms";
-@import "./styles/overrides";
-@import "./styles/fonts";
-@import "./styles/react-checkbox-tree";
+@import 'bootstrap/scss/bootstrap';
+@import 'ol/ol.css';
+@import './styles/buttons';
+@import './styles/dialogs';
+@import './styles/forms';
+@import './styles/overrides';
+@import './styles/fonts';
+@import './styles/react-checkbox-tree';
 
 html {
-   overflow-y: scroll;
+    overflow-y: scroll;
 
-   &:fullscreen {
-      overflow-y: unset;
-   }
+    &:fullscreen {
+        overflow-y: unset;
+    }
 }
 
 body {
-   margin: 0;
-   font-family: "OpenSans-Regular", sans-serif;
-   -webkit-font-smoothing: antialiased;
-   -moz-osx-font-smoothing: grayscale;
-   background: #f7f7f7;
-   color: #333333;
-   font-size: 13px;
+    margin: 0;
+    font-family: OpenSans-Regular, sans-serif;
+    font-size: 13px;
+    color: #333;
+    background: #f7f7f7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 h2 {
-   font-size: 15px;
-   font-family: "OpenSans-Regular", sans-serif;
-   border-bottom: 2px solid #fe5000;
-   display: inline-block;
-   margin-bottom: 15px;
+    display: inline-block;
+    margin-bottom: 15px;
+    font-family: OpenSans-Regular, sans-serif;
+    font-size: 15px;
+    border-bottom: 2px solid #fe5000;
 }
 
 h3 {
-   font-size: 14px;
-   margin-bottom: 5px;
+    margin-bottom: 5px;
+    font-size: 14px;
 }
 
 h4 {
-   font-size: 13px;
+    font-size: 13px;
 }
 
 b,
 strong {
-   font-family: "OpenSans-SemiBold", sans-serif;
+    font-family: OpenSans-SemiBold, sans-serif;
 }
 
 i,
 em {
-   font-family: "OpenSans-Italic", sans-serif;
+    font-family: OpenSans-Italic, sans-serif;
 }
 
 .hidden2 {
-   display: none;
+    display: none;
 }

@@ -1,70 +1,70 @@
 .response-row {
-   &:first-child .info {
-      border-top: 0 none;
-   }
+    &:first-child .info {
+        border-top: 0 none;
+    }
 
-   &:last-child .messages-container {
-     border-bottom: 1px solid #dee2e6;
-   }
+    &:last-child .messages-container {
+        border-bottom: 1px solid #dee2e6;
+    }
 
-   .info {
-      user-select: none;
-      border-top: 1px solid #dee2e6;
-      padding: 8px;
-      font-size: 0;
-      display: flex;
+    .info {
+        display: flex;
+        padding: 8px;
+        font-size: 0;
+        user-select: none;
+        border-top: 1px solid #dee2e6;
 
-      > * {
-         align-self: center;
-         font-size: 13px;
-      }
+        > * {
+            align-self: center;
+            font-size: 13px;
+        }
 
-      .status {
-         width: 120px;
-      }
+        .status {
+            width: 120px;
+        }
 
-      .name {
-         width: calc(100% - 220px);
-         padding-right: 10px;
-         
-         .documentation {
-            margin-left: 10px;
-            color: #3867c8;
-            text-decoration: underline;
+        .name {
+            width: calc(100% - 220px);
+            padding-right: 10px;
 
-            &:hover {
-               text-decoration: none;
+            .documentation {
+                margin-left: 10px;
+                color: #3867c8;
+                text-decoration: underline;
+
+                &:hover {
+                    text-decoration: none;
+                }
             }
-         }
 
-         .description {
+            .description {
+                display: block;
+                margin-top: 2px;
+                font-size: 12px;
+            }
+        }
+
+        .id {
+            width: 100px;
             font-size: 12px;
+            text-align: right;
+        }
+    }
+
+    .messages-container {
+        display: none;
+        border-top: 1px solid #dee2e6;
+
+        &.messages-container--expanded {
             display: block;
-            margin-top: 2px;
-         }
-      }
+        }
+    }
 
-      .id {
-         width: 100px;
-         text-align: right;
-         font-size: 12px;
-      }
-   }
+    &.response-row-with-messages .info {
+        cursor: pointer;
 
-   .messages-container {
-      display: none;
-      border-top: 1px solid #dee2e6;
-      
-      &.messages-container--expanded {
-         display: block;
-      }
-   }
-   
-   &.response-row-with-messages .info {
-      cursor: pointer;
-
-      &:hover {
-         background-color: #f0f4f7;
-      }
-   }
+        &:hover {
+            background-color: #f0f4f7;
+        }
+    }
 }

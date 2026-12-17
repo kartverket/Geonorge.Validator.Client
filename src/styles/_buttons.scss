@@ -1,149 +1,148 @@
 .btn-close {
-   background: url('../assets/gfx/icon-close-white.svg') no-repeat center;
-   width: 14px;
-   height: 14px;
-   border: 0 none;
-   background-size: 14px;
-   opacity: .75;
+    width: 14px;
+    height: 14px;
+    background: url('../assets/gfx/icon-close-white.svg') no-repeat center;
+    background-size: 14px;
+    border: 0 none;
+    opacity: 0.75;
 
-   &:hover {
-      opacity: 1;
-   }
+    &:hover {
+        opacity: 1;
+    }
 
-   &:focus {
-      box-shadow: none;
-   }
+    &:focus {
+        box-shadow: none;
+    }
 
-   > * {
-      display: none;
-   }
+    > * {
+        display: none;
+    }
 }
 
 button.close {
-   background: url('../assets/gfx/icon-close-white.svg');
-   width: 12px;
-   height: 12px;
-   border: 0 none;
-   background-size: 12px;
+    width: 12px;
+    height: 12px;
+    background: url('../assets/gfx/icon-close-white.svg');
+    background-size: 12px;
+    border: 0 none;
 
-   > * {
-      display: none;
-   }
+    > * {
+        display: none;
+    }
 }
 
 .expand-button {
-   display: flex;
-   align-items: center;
-   text-decoration: underline;
-   color: #333333;
-   font-weight: 400;
-   line-height: 16px;
-   user-select: none;
+    display: flex;
+    align-items: center;
+    font-weight: 400;
+    line-height: 16px;
+    color: #333;
+    text-decoration: underline;
+    user-select: none;
 
-   &:hover {
-      color: #333333;
-      text-decoration: none;
-   }
+    &:hover {
+        color: #333;
+        text-decoration: none;
+    }
 
-   &::after {
-      content: "";
-      background: url("../assets/gfx/icon-arrow.svg") no-repeat center;
-      background-size: 11px;
-      width: 11px;
-      height: 11px;
-      transform: rotate(-90deg);
-      transition: all 0.25s ease;
-      margin-left: 10px;
-   }
+    &::after {
+        width: 11px;
+        height: 11px;
+        margin-left: 10px;
+        content: '';
+        background: url('../assets/gfx/icon-arrow.svg') no-repeat center;
+        background-size: 11px;
+        transform: rotate(-90deg);
+        transition: all 0.25s ease;
+    }
 }
 
 .box-expanded {
-   > .expand-button {
-
-      &::after {
-         transform: rotate(90deg);
-      }
-   }
+    > .expand-button {
+        &::after {
+            transform: rotate(90deg);
+        }
+    }
 }
 
 .expand-link {
-   display: inline-flex;
-   align-items: center;
-   font-weight: 400;
-   line-height: 16px;
-   user-select: none;
-   text-decoration: underline;
-   cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 400;
+    line-height: 16px;
+    text-decoration: underline;
+    cursor: pointer;
+    user-select: none;
 
-   &::after {
-      content: "";
-      background: url("../assets/gfx/icon-arrow.svg") no-repeat center;
-      background-size: 11px;
-      width: 11px;
-      height: 11px;      
-      transition: all 0.25s ease;
-      margin-left: 10px;
-      transform: rotate(90deg);
-   }
+    &::after {
+        width: 11px;
+        height: 11px;
+        margin-left: 10px;
+        content: '';
+        background: url('../assets/gfx/icon-arrow.svg') no-repeat center;
+        background-size: 11px;
+        transform: rotate(90deg);
+        transition: all 0.25s ease;
+    }
 
-   &:hover {
-      text-decoration: none;
-   }
+    &:hover {
+        text-decoration: none;
+    }
 
-   & + * {
-      display: none;
-   }
+    & + * {
+        display: none;
+    }
 
-   &.expand-link--expanded {
-      & + * {
-         display: block;
-      }
+    &.expand-link--expanded {
+        & + * {
+            display: block;
+        }
 
-      &::after {
-         transform: rotate(-90deg);
-      }
-   }
+        &::after {
+            transform: rotate(-90deg);
+        }
+    }
 }
 
 .button__next {
-   display: flex !important;
-   align-items: center;
+    display: flex !important;
+    align-items: center;
 
-   &::after {
-      content: '';
-      background: url('../assets/gfx/icon-arrow-white.svg') no-repeat center;
-      width: 10px;
-      height: 10px;
-      background-size: 10px;
-      margin-left: 10px;
-   }
+    &::after {
+        width: 10px;
+        height: 10px;
+        margin-left: 10px;
+        content: '';
+        background: url('../assets/gfx/icon-arrow-white.svg') no-repeat center;
+        background-size: 10px;
+    }
 }
 
 .button__prev {
-   display: flex !important;
-   align-items: center;
+    display: flex !important;
+    align-items: center;
 
-   &::before {
-      content: '';
-      background: url('../assets/gfx/icon-arrow-white.svg') no-repeat center;
-      width: 10px;
-      height: 10px;
-      background-size: 10px;
-      margin-right: 10px;
-      transform: rotate(180deg);
-   }
+    &::before {
+        width: 10px;
+        height: 10px;
+        margin-right: 10px;
+        content: '';
+        background: url('../assets/gfx/icon-arrow-white.svg') no-repeat center;
+        background-size: 10px;
+        transform: rotate(180deg);
+    }
 }
 
 .button__finish {
-   display: flex !important;
-   align-items: center;
+    display: flex !important;
+    align-items: center;
 
-   &::after {
-      content: '';
-      background: url('../assets/gfx/icon-checked.svg') no-repeat center;
-      width: 10px;
-      height: 10px;
-      background-size: 10px;
-      margin-left: 10px;
-   }
+    &::after {
+        width: 10px;
+        height: 10px;
+        margin-left: 10px;
+        content: '';
+        background: url('../assets/gfx/icon-checked.svg') no-repeat center;
+        background-size: 10px;
+    }
 }

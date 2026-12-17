@@ -1,19 +1,19 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-   activeTab: 'validator'
+    activeTab: 'validator',
 };
 
 export const tabSlice = createSlice({
-   name: 'tab',
-   initialState,
-   reducers: {
-      setActiveTab: (_, action) => {
-         return { 
-            ...action.payload 
-         };
-      }
-   }
+    name: 'tab',
+    initialState,
+    reducers: {
+        setActiveTab: (_, action) => {
+            return {
+                ...action.payload,
+            };
+        },
+    },
 });
 
 export const { setActiveTab } = tabSlice.actions;

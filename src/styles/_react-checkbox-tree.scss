@@ -1,127 +1,123 @@
 .react-checkbox-tree {
-   > ol {
-      padding: 0;
-   }
-   
-   ol {
-      list-style: none;
-   }
+    > ol {
+        padding: 0;
+    }
 
-   .rct-node {
-      margin-bottom: 3px;
+    ol {
+        list-style: none;
+    }
 
-      &.rct-node-parent {
-         margin-bottom: 10px;
-      }
-   }
+    .rct-node {
+        margin-bottom: 3px;
 
-   .rct-label {
-      white-space: pre;
-   }
+        &.rct-node-parent {
+            margin-bottom: 10px;
+        }
+    }
 
-   .rct-collapse-btn {
-      cursor: pointer;
-      user-select: none;
-      display: inline-block;
-      margin-bottom: 0;
-      border: 0;
-      background: none;
-      padding: 0;
+    .rct-label {
+        white-space: pre;
+    }
 
-      &::after {
-         content: "";
-         background: url("../assets/gfx/icon-arrow.svg") no-repeat center;
-         width: 10px;
-         height: 12px;
-         display: inline-block;
-         background-size: 11px;
-         transform: rotate(90deg);
-        // transition: all 0.25s ease;
-         margin: 0;
-         vertical-align: 3px;
-      }
+    .rct-collapse-btn {
+        display: inline-block;
+        padding: 0;
+        margin-bottom: 0;
+        cursor: pointer;
+        user-select: none;
+        background: none;
+        border: 0;
 
-      & + label {
-         margin-bottom: 10px;
-      }
-   }
+        &::after {
+            display: inline-block;
+            width: 10px;
+            height: 12px;
 
-   .rct-node-expanded .rct-collapse-btn::after {
-      transform: rotate(-90deg) !important;
-   }
+            // transition: all 0.25s ease;
+            margin: 0;
+            vertical-align: 3px;
+            content: '';
+            background: url('../assets/gfx/icon-arrow.svg') no-repeat center;
+            background-size: 11px;
+            transform: rotate(90deg);
+        }
 
-   label {
-      position: relative;
-      display: inline-flex;
-      cursor: pointer;
-      font-size: 13px;
-      line-height: 18px;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-      margin-left: 10px;
+        & + label {
+            margin-bottom: 10px;
+        }
+    }
 
-      &:has(input:disabled) {
-         cursor: not-allowed;
-      }
+    .rct-node-expanded .rct-collapse-btn::after {
+        transform: rotate(-90deg) !important;
+    }
 
-      &:hover input ~ .rct-checkbox .rct-icon {
-         background-color: #cccccc !important;
-      }
+    label {
+        position: relative;
+        display: inline-flex;
+        margin-left: 10px;
+        font-size: 13px;
+        line-height: 18px;
+        cursor: pointer;
+        user-select: none;
 
-      // Visuelt skjult, men tilgjengelig for tastatur og skjermlesere
-      input {
-         position: absolute;
-         opacity: 0;
-         width: 0;
-         height: 0;
-         margin: 0;
+        &:has(input:disabled) {
+            cursor: not-allowed;
+        }
 
-         &:focus-visible ~ .rct-checkbox .rct-icon {
-            outline: 2px solid #7492b8;
-            outline-offset: 2px;
-         }
+        &:hover input ~ .rct-checkbox .rct-icon {
+            background-color: #ccc !important;
+        }
 
-         &:checked ~ .rct-checkbox .rct-icon {
-            background-color: #7492b8;
+        // Visuelt skjult, men tilgjengelig for tastatur og skjermlesere
+        input {
+            position: absolute;
+            width: 0;
+            height: 0;
+            margin: 0;
+            opacity: 0;
+
+            &:focus-visible ~ .rct-checkbox .rct-icon {
+                outline: 2px solid #7492b8;
+                outline-offset: 2px;
+            }
+
+            &:checked ~ .rct-checkbox .rct-icon {
+                background-color: #7492b8;
+
+                &::after {
+                    display: block;
+                }
+            }
+
+            &:disabled ~ .rct-checkbox .rct-icon {
+                background-color: #ccc !important;
+            }
+        }
+
+        .rct-checkbox .rct-icon {
+            position: relative;
+            display: block;
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            background-color: #eee;
 
             &::after {
-               display: block;
+                position: absolute;
+                top: 3px;
+                left: 6px;
+                display: none;
+                width: 6px;
+                height: 10px;
+                content: '';
+                border: solid #fff;
+                border-width: 0 3px 3px 0;
+                transform: rotate(45deg);
             }
-         }
+        }
 
-         &:disabled ~ .rct-checkbox .rct-icon {
-            background-color: #cccccc !important;
-         }
-      }
-
-      .rct-checkbox .rct-icon {
-         position: relative;
-         height: 18px;
-         width: 18px;
-         background-color: #eeeeee;
-         margin-right: 8px;
-         display: block;
-
-         &::after {
-            content: "";
-            position: absolute;
+        .rct-node-icon .rct-icon {
             display: none;
-            left: 6px;
-            top: 3px;
-            width: 6px;
-            height: 10px;
-            border: solid #ffffff;
-            border-width: 0 3px 3px 0;
-            -webkit-transform: rotate(45deg);
-            -ms-transform: rotate(45deg);
-            transform: rotate(45deg);
-         }
-      }
-
-      .rct-node-icon .rct-icon {
-         display: none;
-      }
-   }
+        }
+    }
 }
