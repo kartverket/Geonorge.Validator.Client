@@ -1,13 +1,9 @@
 {
-  "compilerOptions": {
-    "noImplicitAny": false,
-    "paths": {
-      "@/*": [
-        "./src/*"
-      ]
-    }
-  },
-  "include": [
-    "src"
-  ]
+    "compilerOptions": {
+        "noImplicitAny": false,
+        "paths": {
+            "@/*": ["./src/*"]
+        }
+    },
+    "include": ["src"]
 }
