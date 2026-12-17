@@ -81,8 +81,10 @@ function MapView({ mapDocument, mapId }) {
             if (features.getLength() === 1) {
                selectFeature(features.getArray());
             } else if (features.getLength() > 1) {
-               const originalEvent = event.mapBrowserEvent.originalEvent;
-               setContextMenuData({ left: originalEvent.offsetX, top: originalEvent.offsetY, features });
+               // originalEvent.offsetX/Y kan ikke brukes: i OpenLayers 10 er klikkhendelsen
+               // en kopi som aldri sendes til et element, så verdiene er relative til vinduet
+               const [left, top] = event.mapBrowserEvent.pixel;
+               setContextMenuData({ left, top, features });
             }
          });
       },
