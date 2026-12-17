@@ -109,7 +109,8 @@ export async function createMap(mapDocument) {
    }
 
    const map = new Map({
-      controls: defaultControls().extend([new FullScreen()]),
+      // OpenLayers 10 bruker ⛶ (U+26F6) som standard, som mangler i mange fonter
+      controls: defaultControls().extend([new FullScreen({ label: '\u2922' })]),
       interactions: defaultInteractions().extend([new DragRotateAndZoom()]),
    });
 

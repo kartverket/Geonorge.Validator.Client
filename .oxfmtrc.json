@@ -49,9 +49,7 @@
             "lib",
             ["internal", "subpath", "parent", "sibling", "index"],
             "helpers",
-            "features",
             "components",
-            "designsystem",
             "icons",
             "styles",
             "unknown"
