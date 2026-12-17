@@ -1,11 +1,11 @@
 @import "bootstrap/scss/bootstrap";
 @import "ol/ol.css";
-@import "./styles/_buttons";
-@import "./styles/_dialogs";
-@import "./styles/_forms";
-@import "./styles/_overrides";
-@import "./styles/_fonts";
-@import "./styles/_react-checkbox-tree";
+@import "./styles/buttons";
+@import "./styles/dialogs";
+@import "./styles/forms";
+@import "./styles/overrides";
+@import "./styles/fonts";
+@import "./styles/react-checkbox-tree";
 
 html {
    overflow-y: scroll;
@@ -17,7 +17,7 @@ html {
 
 body {
    margin: 0;
-   font-family: "OpenSans-Regular";
+   font-family: "OpenSans-Regular", sans-serif;
    -webkit-font-smoothing: antialiased;
    -moz-osx-font-smoothing: grayscale;
    background: #f7f7f7;
@@ -27,7 +27,7 @@ body {
 
 h2 {
    font-size: 15px;
-   font-family: "OpenSans-Regular";
+   font-family: "OpenSans-Regular", sans-serif;
    border-bottom: 2px solid #fe5000;
    display: inline-block;
    margin-bottom: 15px;
@@ -44,12 +44,12 @@ h4 {
 
 b,
 strong {
-   font-family: "OpenSans-SemiBold";
+   font-family: "OpenSans-SemiBold", sans-serif;
 }
 
 i,
 em {
-   font-family: "OpenSans-Italic";
+   font-family: "OpenSans-Italic", sans-serif;
 }
 
 .hidden2 {
