@@ -116,7 +116,10 @@ function MapView({ mapDocument, mapId }) {
             const olMap = await createMap(mapDocument);
             const vectorLayer = getLayer(olMap, 'features');
             const features = vectorLayer.getSource().getFeatures();
-            const legend = await createGenericLegend(vectorLayer);
+            const legend = await createGenericLegend(
+                vectorLayer,
+                olMap.getView().getProjection(),
+            );
             addGenericStyling(features, legend);
             setGenericLegend(legend);
             setSymbols(legend);

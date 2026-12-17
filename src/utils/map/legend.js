@@ -4,6 +4,7 @@ import { Feature, Map, View } from 'ol';
 import { LineString, Point, Polygon } from 'ol/geom';
 import VectorLayer from 'ol/layer/Vector';
 import VectorSource from 'ol/source/Vector';
+import { getArea, getLength } from 'ol/sphere';
 import CircleStyle from 'ol/style/Circle';
 import Fill from 'ol/style/Fill';
 import Stroke from 'ol/style/Stroke';
@@ -14,7 +15,7 @@ import { createRandomId, groupBy } from './helpers';
 const LEGEND_SIZE = 50;
 const START_COLOR = '#86bff2';
 
-export async function createGenericLegend(featuresLayer) {
+export async function createGenericLegend(featuresLayer, projection) {
     const [tempMap, tempMapElement] = createLegendTempMap(LEGEND_SIZE);
     const vectorLayer = tempMap.getLayers().getArray()[0];
     const features = featuresLayer.getSource().getFeatures();
@@ -36,7 +37,11 @@ export async function createGenericLegend(featuresLayer) {
             colors[i],
             vectorLayer,
         );
-        symbol.size = getTotalSize(symbol.geometryGeometryType, featureGroup);
+        symbol.size = getTotalSize(
+            symbol.geometryGeometryType,
+            featureGroup,
+            projection,
+        );
         legend.push(symbol);
     }
 
@@ -177,15 +182,17 @@ const POLYGON_TYPES = [GeometryType.Polygon, GeometryType.MultiPolygon];
 const POINT_TYPES = [GeometryType.Point, GeometryType.MultiPoint];
 const nameCollator = new Intl.Collator('nb');
 
-// Samlet lengde (linjer) eller areal (flater) for alle objektene i en gruppe,
-// målt i kartets koordinatsystem. Brukes kun til innbyrdes sortering.
-function getTotalSize(geometryType, features) {
+// Samlet lengde (linjer, meter) eller areal (flater, kvadratmeter) for alle
+// objektene i en gruppe. Måles geodetisk med ol/sphere, slik at resultatet ikke
+// påvirkes av forvrengningen i kartprojeksjonen (f.eks. Web Mercator).
+// `projection` er projeksjonen geometriene er lagret i.
+function getTotalSize(geometryType, features, projection) {
     let measure;
 
     if (LINE_TYPES.includes(geometryType)) {
-        measure = (geometry) => geometry.getLength?.() ?? 0;
+        measure = (geometry) => getLength(geometry, { projection });
     } else if (POLYGON_TYPES.includes(geometryType)) {
-        measure = (geometry) => geometry.getArea?.() ?? 0;
+        measure = (geometry) => getArea(geometry, { projection });
     } else {
         return 0;
     }
