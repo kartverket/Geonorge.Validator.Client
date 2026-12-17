@@ -1,6 +1,5 @@
 import colorGenerator from 'colors-generator';
 import colorsys from 'colorsys';
-import orderBy from 'lodash.orderby';
 import { Feature, Map, View } from 'ol';
 import { LineString, Point, Polygon } from 'ol/geom';
 import VectorLayer from 'ol/layer/Vector';
@@ -37,6 +36,7 @@ export async function createGenericLegend(featuresLayer) {
             colors[i],
             vectorLayer,
         );
+        symbol.size = getTotalSize(symbol.geometryGeometryType, featureGroup);
         legend.push(symbol);
     }
 
@@ -172,24 +172,59 @@ function createStyle(geometryGeometryType, color) {
     }
 }
 
+const LINE_TYPES = [GeometryType.LineString, GeometryType.MultiLineString];
+const POLYGON_TYPES = [GeometryType.Polygon, GeometryType.MultiPolygon];
+const POINT_TYPES = [GeometryType.Point, GeometryType.MultiPoint];
+const nameCollator = new Intl.Collator('nb');
+
+// Samlet lengde (linjer) eller areal (flater) for alle objektene i en gruppe,
+// målt i kartets koordinatsystem. Brukes kun til innbyrdes sortering.
+function getTotalSize(geometryType, features) {
+    let measure;
+
+    if (LINE_TYPES.includes(geometryType)) {
+        measure = (geometry) => geometry.getLength?.() ?? 0;
+    } else if (POLYGON_TYPES.includes(geometryType)) {
+        measure = (geometry) => geometry.getArea?.() ?? 0;
+    } else {
+        return 0;
+    }
+
+    const totalSize = features.reduce((sum, feature) => {
+        const geometry = feature.getGeometry();
+        return geometry ? sum + measure(geometry) : sum;
+    }, 0);
+    return Math.round(totalSize * 1e6) / 1e6;
+}
+
+function getGeometryRank(geometryType) {
+    if (POINT_TYPES.includes(geometryType)) {
+        return 0;
+    }
+
+    if (LINE_TYPES.includes(geometryType)) {
+        return 1;
+    }
+
+    if (POLYGON_TYPES.includes(geometryType)) {
+        return 2;
+    }
+
+    return 3;
+}
+
+// Punkter øverst, deretter linjer (stigende samlet lengde), flater (stigende
+// samlet areal) og til slutt øvrige geometrityper. Ellers alfabetisk.
+// Rekkefølgen styrer også tegnerekkefølgen i kartet: øverst i tegnereglene
+// tegnes øverst i kartet.
 function orderLegend(legend) {
-    const grouped = groupBy(legend, (symbol) => symbol.geometryGeometryType);
-
-    const points = (grouped[GeometryType.Point] || []).concat(
-        grouped[GeometryType.MultiPoint] || [],
+    const ordered = [...legend].sort(
+        (a, b) =>
+            getGeometryRank(a.geometryGeometryType) -
+                getGeometryRank(b.geometryGeometryType) ||
+            a.size - b.size ||
+            nameCollator.compare(a.name, b.name),
     );
-
-    const lines = (grouped[GeometryType.LineString] || []).concat(
-        grouped[GeometryType.MultiLineString] || [],
-    );
-
-    const surfaces = (grouped[GeometryType.Polygon] || []).concat(
-        grouped[GeometryType.MultiPolygon] || [],
-    );
-
-    const ordered = orderBy(points, (symbol) => symbol.name)
-        .concat(orderBy(lines, (symbol) => symbol.name))
-        .concat(orderBy(surfaces, (symbol) => symbol.name));
 
     for (let i = 0; i < ordered.length; i++) {
         ordered[i].style[0].setZIndex(ordered.length - i);
