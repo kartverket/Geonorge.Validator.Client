@@ -5,7 +5,7 @@
     "singleQuote": true,
     "singleAttributePerLine": true,
     "printWidth": 80,
-    "ignorePatterns": ["src/index.jsx"],
+    "ignorePatterns": ["src/index.jsx", ".security/**", "catalog-info.yaml"],
     "sortImports": {
         "newlinesBetween": false,
         "sortSideEffects": true,
@@ -32,10 +32,7 @@
             },
             {
                 "groupName": "icons",
-                "elementNamePattern": [
-                    "**/*.svg*",
-                    "**/*.png*"
-                ]
+                "elementNamePattern": ["**/*.svg*", "**/*.png*"]
             },
             {
                 "groupName": "styles",
