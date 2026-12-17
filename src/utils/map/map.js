@@ -19,7 +19,10 @@ import { mapConfig } from '@/config/map-config';
 let wmtsOptions = null;
 
 async function createFeaturesLayer(mapDocument) {
-    const features = new GeoJSON().readFeatures(mapDocument.geoJson);
+    const features = new GeoJSON().readFeatures(mapDocument.geoJson, {
+        dataProjection: mapDocument.projection.epsg2d.codeString,
+        featureProjection: 'EPSG:3857',
+    });
 
     const featuresLayer = new VectorLayer({
         source: new VectorSource({ features }),
@@ -41,8 +44,8 @@ function createSelectedFeaturesLayer() {
     return selectedFeaturesLayer;
 }
 
-async function createTileLayer(epsg) {
-    let tileLayer = await createTileLayerWMTS(epsg);
+async function createTileLayer() {
+    let tileLayer = await createTileLayerWMTS();
     if (tileLayer === null) {
         tileLayer = createTileLayerWMS();
     }
@@ -65,7 +68,7 @@ function createTileLayerWMS() {
     });
 }
 
-async function getWMTSOptions(epsgCode) {
+async function getWMTSOptions() {
     if (wmtsOptions !== null) {
         return wmtsOptions;
     }
@@ -80,15 +83,15 @@ async function getWMTSOptions(epsgCode) {
     const capabilities = new WMTSCapabilities().read(response.data);
     wmtsOptions = optionsFromCapabilities(capabilities, {
         layer: mapConfig.baseMap.layer,
-        matrixSet: epsgCode,
+        matrixSet: 'EPSG:3857',
     });
 
     return wmtsOptions;
 }
 
 // eslint-disable-next-line
-async function createTileLayerWMTS(projection) {
-    const options = await getWMTSOptions(projection.epsg2d.codeString);
+async function createTileLayerWMTS() {
+    const options = await getWMTSOptions();
     if (options === null) {
         return null;
     }
@@ -115,7 +118,7 @@ export async function createMap(mapDocument) {
     const epsgCode = mapDocument.projection.epsg2d.code;
 
     if (mapConfig.baseMapEpsgCodes.includes(epsgCode)) {
-        map.addLayer(await createTileLayer(mapDocument.projection));
+        map.addLayer(await createTileLayer());
     }
 
     map.addLayer(await createFeaturesLayer(mapDocument));
@@ -125,7 +128,7 @@ export async function createMap(mapDocument) {
     map.setView(
         new View({
             padding: [25, 25, 25, 25],
-            projection: mapDocument.projection.epsg2d.codeString,
+            projection: 'EPSG:3857',
         }),
     );
 

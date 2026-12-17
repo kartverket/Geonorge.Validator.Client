@@ -52,12 +52,19 @@ export function zoomToGeometry(map, wkt) {
     zoom(map, extent);
 }
 
+// Posisjoner i valideringsmeldinger (WKT) er i filens koordinatsystem, mens
+// kartet vises i EPSG:3857
 export function createGeometry(geometry, map) {
     const projection = map.get('projection');
-    if (projection.axisOrientation === 'enu') {
-        return geometry;
-    }
+    const enuGeometry =
+        projection.axisOrientation === 'enu' ? geometry : flipAxes(geometry);
+    return enuGeometry.transform(
+        projection.epsg2d.codeString,
+        map.getView().getProjection(),
+    );
+}
 
+function flipAxes(geometry) {
     const geoJsonStr = new GeoJSON().writeGeometry(geometry);
     const geoJson = JSON.parse(geoJsonStr);
     const flipped = flip(geoJson);
